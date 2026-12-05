@@ -1,0 +1,56 @@
+# ------------------------------------------------------------
+# The Dream Decors – files that must NOT be uploaded to GitHub
+# ------------------------------------------------------------
+
+# dependencies (reinstalled with `npm install`)
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# Next.js build output
+/.next/
+/out/
+/build
+/dist
+
+# testing
+/coverage
+
+# environment variables – contain secrets, never commit them
+.env
+.env.*
+!.env.example
+
+# TypeScript (auto-generated)
+*.tsbuildinfo
+next-env.d.ts
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# deployment platforms
+.vercel
+.netlify
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.pem
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+
+# local scratch files
+/tmp
+_shot-*.png
