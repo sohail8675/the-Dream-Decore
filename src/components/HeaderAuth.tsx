@@ -1,4 +1,5 @@
 "use client";
+import { CmsText } from "@/lib/cms/context";
 
 import Link from "next/link";
 import { CalendarDays, LayoutDashboard, LogIn, LogOut, UserRound } from "lucide-react";
@@ -17,20 +18,17 @@ export function HeaderAuth({ onNavigate }: { onNavigate?: () => void }) {
   if (!user) {
     return (
       <Link href="/login" onClick={onNavigate} className="btn btn-ghost btn-sm hidden sm:inline-flex" aria-label="Login or sign up">
-        <LogIn className="h-4 w-4" /> Login
-      </Link>
+        <LogIn className="h-4 w-4" /> <CmsText id="tnubope">{"Login"}</CmsText></Link>
     );
   }
 
   return (
     <div className="hidden items-center gap-1 sm:flex">
       <Link href="/account" onClick={onNavigate} className="btn btn-ghost btn-sm" aria-label="My bookings">
-        <CalendarDays className="h-4 w-4" /> My Bookings
-      </Link>
+        <CalendarDays className="h-4 w-4" /> <CmsText id="t2ec1v1">{"My Bookings"}</CmsText></Link>
       {isAdmin && (
         <Link href="/admin" onClick={onNavigate} className="btn btn-sun btn-sm" aria-label="Admin dashboard">
-          <LayoutDashboard className="h-4 w-4" /> Admin
-        </Link>
+          <LayoutDashboard className="h-4 w-4" /> <CmsText id="t1pbhrck">{"Admin"}</CmsText></Link>
       )}
       <button
         type="button"
@@ -56,28 +54,24 @@ export function MobileAuthLinks({ onNavigate }: { onNavigate?: () => void }) {
   if (!user) {
     return (
       <Link href="/login" onClick={onNavigate} className={cls}>
-        <LogIn className="h-5 w-5 text-sun-300" /> Login / Sign up
-      </Link>
+        <LogIn className="h-5 w-5 text-sun-300" /> <CmsText id="tdr1w9p">{"Login / Sign up"}</CmsText></Link>
     );
   }
 
   return (
     <>
       <Link href="/account" onClick={onNavigate} className={cls}>
-        <UserRound className="h-5 w-5 text-sun-300" /> My Bookings
-      </Link>
+        <UserRound className="h-5 w-5 text-sun-300" /> <CmsText id="t2ec1v1">{"My Bookings"}</CmsText></Link>
       {isAdmin && (
         <Link href="/admin" onClick={onNavigate} className={cls}>
-          <LayoutDashboard className="h-5 w-5 text-sun-300" /> Admin Dashboard
-        </Link>
+          <LayoutDashboard className="h-5 w-5 text-sun-300" /> <CmsText id="tm4cs00">{"Admin Dashboard"}</CmsText></Link>
       )}
       <button
         type="button"
         onClick={() => void signOutUser()}
         className={`${cls} w-full text-left`}
       >
-        <LogOut className="h-5 w-5 text-sun-300" /> Logout
-      </button>
+        <LogOut className="h-5 w-5 text-sun-300" /> <CmsText id="t11l94wb">{"Logout"}</CmsText></button>
     </>
   );
 }

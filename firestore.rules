@@ -68,6 +68,28 @@ service cloud.firestore {
       allow delete: if isAdmin();
     }
 
+    // Website content is PUBLIC marketing information only. Never put
+    // booking records, private notes or credentials in these documents.
+    match /siteContent/{version} {
+      allow get: if version == 'published' || isAdmin();
+      allow list: if isAdmin();
+      allow create, update: if isAdmin()
+        && version in ['published', 'draft', 'previous']
+        && request.resource.data.keys().hasOnly(['schemaVersion', 'data', 'revision', 'updatedAt'])
+        && request.resource.data.schemaVersion == 1
+        && request.resource.data.revision is int
+        && request.resource.data.data is map
+        && request.resource.data.data.keys().hasOnly([
+          'site', 'navigation', 'catalog', 'content', 'work', 'home', 'design', 'text', 'images'
+        ])
+        && request.resource.data.data.site is map
+        && request.resource.data.data.catalog is map
+        && request.resource.data.data.content is map
+        && request.resource.data.data.text is map
+        && request.resource.data.data.images is map;
+      allow delete: if isAdmin();
+    }
+
     match /{document=**} {
       allow read, write: if false;
     }

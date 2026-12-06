@@ -1,3 +1,4 @@
+import { ManagedHome } from "@/lib/cms/context";
 import { CallBand, CtaBanner } from "@/components/decor";
 import { Hero } from "@/components/home/Hero";
 import {
@@ -8,7 +9,6 @@ import {
   PackagesPreview,
   PortfolioPreview,
   ProcessSection,
-  ServicesSection,
   StatsSection,
   TestimonialsSection,
   ThemesStrip,
@@ -27,36 +27,24 @@ export default async function HomePage() {
   ]);
 
   return (
-    <>
-      <Hero rating={stats.average} reviewCount={stats.total} />
-
-      <div className="container-x relative z-20 -mt-10 sm:-mt-14" data-reveal>
-        <AvailabilityChecker />
-      </div>
-
-      <div className="mt-16 overflow-hidden py-4">
-        <Ticker />
-      </div>
-
-      <ServicesSection />
-      <WorkStrip />
-      <GrandEntriesSection />
-      <StatsSection />
-      <EventTypesSection />
-      <WhyUsSection />
-      <PortfolioPreview events={events} />
-      <ProcessSection />
-      <PackagesPreview />
-      <ThemesStrip />
-      <TestimonialsSection
-        reviews={reviews.map((r) => ({ id: r.id, name: r.name, location: r.location, eventType: r.eventType, rating: r.rating, message: r.message }))}
-        average={stats.average}
-        total={stats.total}
-      />
-      <InstagramSection />
-      <FaqSection />
-      <CtaBanner />
-      <CallBand />
-    </>
+    <ManagedHome sections={{
+      hero: <Hero rating={stats.average} reviewCount={stats.total} />,
+      availability: <div className="container-x relative z-20 -mt-10 sm:-mt-14"><AvailabilityChecker /></div>,
+      ticker: <div className="mt-16 overflow-hidden py-4"><Ticker /></div>,
+      work: <WorkStrip />,
+      entries: <GrandEntriesSection />,
+      stats: <StatsSection />,
+      occasions: <EventTypesSection />,
+      why: <WhyUsSection />,
+      portfolio: <PortfolioPreview events={events} />,
+      process: <ProcessSection />,
+      packages: <PackagesPreview />,
+      themes: <ThemesStrip />,
+      reviews: <TestimonialsSection reviews={reviews.map((r) => ({ id: r.id, name: r.name, location: r.location, eventType: r.eventType, rating: r.rating, message: r.message }))} average={stats.average} total={stats.total} />,
+      instagram: <InstagramSection />,
+      faq: <FaqSection />,
+      cta: <CtaBanner />,
+      call: <CallBand />,
+    }} />
   );
 }

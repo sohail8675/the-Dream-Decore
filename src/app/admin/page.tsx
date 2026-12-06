@@ -300,12 +300,13 @@ function Dashboard() {
   return (
     <div className="min-h-screen bg-cream">
       <header className="bg-maroon-800 text-white">
-        <div className="container-x flex h-16 items-center justify-between gap-4">
+        <div className="container-x flex min-h-16 flex-wrap items-center justify-between gap-4 py-3">
           <Link href="/" aria-label="Back to website">
             <Logo />
           </Link>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2">
             <span className="hidden text-sm text-white/70 md:inline">{user?.email}</span>
+            <Link href="/admin/content" className="btn btn-sun btn-sm">Edit website</Link>
             <button type="button" onClick={exportCsv} disabled={!bookings?.length} className="btn btn-sun btn-sm disabled:opacity-50">
               <Download className="h-4 w-4" /> Excel (CSV)
             </button>

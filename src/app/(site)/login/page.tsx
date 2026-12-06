@@ -13,7 +13,7 @@ function LoginInner() {
   const router = useRouter();
   const sp = useSearchParams();
   const requestedNext = sp.get("next");
-  const next = ["/account", "/book", "/admin"].includes(requestedNext ?? "") ? requestedNext! : "/account";
+  const next = ["/account", "/book", "/admin", "/admin/content"].includes(requestedNext ?? "") ? requestedNext! : "/account";
   const [mode, setMode] = useState<"login" | "signup">("login");
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");

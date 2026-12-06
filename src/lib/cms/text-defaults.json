@@ -1,0 +1,2319 @@
+{
+  "ttnle96": {
+    "text": "Selected package:",
+    "locations": [
+      "src/components/BookFromUrl.tsx"
+    ]
+  },
+  "ttz7xfn": {
+    "text": "Loading the booking form…",
+    "locations": [
+      "src/components/BookFromUrl.tsx"
+    ]
+  },
+  "t1lrcegv": {
+    "text": "Event",
+    "locations": [
+      "src/components/BookingWizard.tsx",
+      "src/components/forms.tsx",
+      "src/components/home/Hero.tsx"
+    ]
+  },
+  "t64t4ku": {
+    "text": "Décor",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "tf0azo": {
+    "text": "Your details",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "ttnr3lt": {
+    "text": "Review",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t1w24tfd": {
+    "text": "Yay!",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t1lcd4iv": {
+    "text": "Booking request received!",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t1wu5yyk": {
+    "text": "Thank you,",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t17wunhe": {
+    "text": "! Our team will call you shortly to confirm the details and share your final quote.",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t9prng2": {
+    "text": "Your booking ID",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t14af9us": {
+    "text": "Estimated budget:",
+    "locations": [
+      "src/components/BookingWizard.tsx",
+      "src/components/forms.tsx"
+    ]
+  },
+  "t1a6btuc": {
+    "text": "Send details on WhatsApp",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t1emvk1z": {
+    "text": "Track booking",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t1kpin4d": {
+    "text": "View in My Bookings",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t1tj3b6q": {
+    "text": "Back to home",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t19ff9o5": {
+    "text": "What are you celebrating?",
+    "locations": [
+      "src/components/BookingWizard.tsx",
+      "src/components/interactive.tsx"
+    ]
+  },
+  "t5r5sb0": {
+    "text": "Pick the closest match — you can explain more later.",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "tiwnvi3": {
+    "text": "Event date *",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "tdf5b3q": {
+    "text": "Checking availability…",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t1h3kilf": {
+    "text": "Date requested — our team will confirm availability.",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t95nvv9": {
+    "text": "Time of event",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "tglovlo": {
+    "text": "Approx. guests *",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "ty0jh69": {
+    "text": "City / town",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "tkymwju": {
+    "text": "Venue name / address",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t1isypgc": {
+    "text": "Venue type",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t1qoj3z5": {
+    "text": "Decoration services",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "tc0qpvw": {
+    "text": "Select everything you'd like us to handle.",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t6s9hn9": {
+    "text": "From",
+    "locations": [
+      "src/components/BookingWizard.tsx",
+      "src/components/home/sections.tsx",
+      "src/app/(site)/services/content-view.tsx"
+    ]
+  },
+  "trfk071": {
+    "text": "Grand entries",
+    "locations": [
+      "src/components/BookingWizard.tsx",
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "t10ut5nf": {
+    "text": "Fog, Pyro & Car entries — straight from our card.",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t1kft85q": {
+    "text": "Extras",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t7kgjuw": {
+    "text": "Make it complete — we coordinate everything.",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t16vgs7c": {
+    "text": "Décor level",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "tef9u9q": {
+    "text": "Theme / colours",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t1w6wvb": {
+    "text": "Your budget",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "tyd6zke": {
+    "text": "How can we reach you?",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t6oljb5": {
+    "text": "We'll call or WhatsApp you to confirm — no spam, ever.",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "tx0n5lh": {
+    "text": "Full name *",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t1fbo4rn": {
+    "text": "Mobile / WhatsApp number *",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "tttwh0y": {
+    "text": "Email (optional)",
+    "locations": [
+      "src/components/BookingWizard.tsx",
+      "src/components/forms.tsx"
+    ]
+  },
+  "t144r9yz": {
+    "text": "How did you find us?",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t19cg4kx": {
+    "text": "Anything else? (ideas, references, special requests)",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t1710uwb": {
+    "text": "Review your booking",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t1i1lcq9": {
+    "text": "Edit",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t17hazhh": {
+    "text": "I understand this is a booking request — The Dream Decors will contact me to confirm availability, design and the final quote.",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t1tudvox": {
+    "text": "One last step:",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t1tqy57z": {
+    "text": "login with your free account so this booking is saved and trackable anytime.",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t1hofwtq": {
+    "text": "Login / Sign up (free)",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t1d4q0ef": {
+    "text": "Book on WhatsApp instead",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t1hzmxtu": {
+    "text": "Back",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t1bipuuc": {
+    "text": "Continue",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t1281n6x": {
+    "text": "Confirm Booking Request",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t12z8cgf": {
+    "text": "Live estimate",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t8ljkl1": {
+    "text": "guests ·",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "twtzv5z": {
+    "text": "Indicative only — final quote after we understand your venue & design.",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "tdz2by9": {
+    "text": "Hi!",
+    "locations": [
+      "src/components/BookingWizard.tsx",
+      "src/components/FloatingActions.tsx",
+      "src/components/decor.tsx"
+    ]
+  },
+  "t1s1nqm6": {
+    "text": "Need help choosing? Talk to us.",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "tegkrm1": {
+    "text": "Call",
+    "locations": [
+      "src/components/BookingWizard.tsx",
+      "src/components/FloatingActions.tsx",
+      "src/components/Header.tsx",
+      "src/components/forms.tsx"
+    ]
+  },
+  "t9kdcjv": {
+    "text": "Chat",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t1bgtvo1": {
+    "text": "Prefer to talk? Call",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t1fik1xc": {
+    "text": "— open all 7 days.",
+    "locations": [
+      "src/components/BookingWizard.tsx"
+    ]
+  },
+  "t1r0xzei": {
+    "text": "1. Event type",
+    "locations": [
+      "src/components/BudgetEstimator.tsx"
+    ]
+  },
+  "ta1puev": {
+    "text": "3. Venue",
+    "locations": [
+      "src/components/BudgetEstimator.tsx"
+    ]
+  },
+  "t1d59222": {
+    "text": "2. Guests",
+    "locations": [
+      "src/components/BudgetEstimator.tsx"
+    ]
+  },
+  "tjlfdnc": {
+    "text": "4. Décor level",
+    "locations": [
+      "src/components/BudgetEstimator.tsx"
+    ]
+  },
+  "t17nb136": {
+    "text": "5. Services",
+    "locations": [
+      "src/components/BudgetEstimator.tsx"
+    ]
+  },
+  "t182a8xk": {
+    "text": "6. Grand entries & extras",
+    "locations": [
+      "src/components/BudgetEstimator.tsx"
+    ]
+  },
+  "t1iidoc6": {
+    "text": "Estimated budget",
+    "locations": [
+      "src/components/BudgetEstimator.tsx"
+    ]
+  },
+  "tidyip0": {
+    "text": "to",
+    "locations": [
+      "src/components/BudgetEstimator.tsx"
+    ]
+  },
+  "t1c3wtdb": {
+    "text": "Book with this plan",
+    "locations": [
+      "src/components/BudgetEstimator.tsx"
+    ]
+  },
+  "tkuaceu": {
+    "text": "Get quote on WhatsApp",
+    "locations": [
+      "src/components/BudgetEstimator.tsx"
+    ]
+  },
+  "t1prid75": {
+    "text": "Estimates are indicative and based on typical Kadapa-region pricing. Your final quote depends on venue size, design & materials.",
+    "locations": [
+      "src/components/BudgetEstimator.tsx"
+    ]
+  },
+  "tc9a3r4": {
+    "text": "guests",
+    "locations": [
+      "src/components/EventCard.tsx",
+      "src/components/forms.tsx",
+      "src/app/(site)/events/[slug]/content-view.tsx"
+    ]
+  },
+  "t10d4fcl": {
+    "text": "View event story",
+    "locations": [
+      "src/components/EventCard.tsx"
+    ]
+  },
+  "t10q0c8h": {
+    "text": "Sort",
+    "locations": [
+      "src/components/EventsExplorer.tsx"
+    ]
+  },
+  "tdydn9n": {
+    "text": "Newest",
+    "locations": [
+      "src/components/EventsExplorer.tsx"
+    ]
+  },
+  "tkpkcmm": {
+    "text": "Oldest",
+    "locations": [
+      "src/components/EventsExplorer.tsx"
+    ]
+  },
+  "t3taqbu": {
+    "text": "Biggest",
+    "locations": [
+      "src/components/EventsExplorer.tsx"
+    ]
+  },
+  "t1j6rifw": {
+    "text": "Showing",
+    "locations": [
+      "src/components/EventsExplorer.tsx"
+    ]
+  },
+  "tt6uqnc": {
+    "text": "of",
+    "locations": [
+      "src/components/EventsExplorer.tsx"
+    ]
+  },
+  "t589chw": {
+    "text": "events",
+    "locations": [
+      "src/components/EventsExplorer.tsx"
+    ]
+  },
+  "t126ex7d": {
+    "text": "No events match that search",
+    "locations": [
+      "src/components/EventsExplorer.tsx"
+    ]
+  },
+  "t1x64w7q": {
+    "text": "Try another keyword — or let us create the first one for you!",
+    "locations": [
+      "src/components/EventsExplorer.tsx"
+    ]
+  },
+  "t17xzxq8": {
+    "text": "Plan my event",
+    "locations": [
+      "src/components/EventsExplorer.tsx"
+    ]
+  },
+  "tziqczh": {
+    "text": "Planning a celebration? We'd love to help.",
+    "locations": [
+      "src/components/FloatingActions.tsx"
+    ]
+  },
+  "t7yadm": {
+    "text": "Chat on WhatsApp",
+    "locations": [
+      "src/components/FloatingActions.tsx",
+      "src/app/(site)/contact/content-view.tsx"
+    ]
+  },
+  "t1rcuf20": {
+    "text": "Check date & book",
+    "locations": [
+      "src/components/FloatingActions.tsx"
+    ]
+  },
+  "t1c036wn": {
+    "text": "Chat with us",
+    "locations": [
+      "src/components/FloatingActions.tsx"
+    ]
+  },
+  "t1d5zzif": {
+    "text": "WhatsApp",
+    "locations": [
+      "src/components/FloatingActions.tsx",
+      "src/components/Header.tsx",
+      "src/components/home/Hero.tsx",
+      "src/app/(site)/contact/content-view.tsx",
+      "src/app/(site)/track/content-view.tsx"
+    ]
+  },
+  "t1658jm8": {
+    "text": "Book Now",
+    "locations": [
+      "src/components/FloatingActions.tsx",
+      "src/components/Header.tsx"
+    ]
+  },
+  "tuhamga": {
+    "text": "About Us",
+    "locations": [
+      "src/components/Footer.tsx",
+      "src/app/(site)/about/content-view.tsx",
+      "src/app/(site)/about/page.tsx"
+    ]
+  },
+  "td91yqo": {
+    "text": "Events We've Organised",
+    "locations": [
+      "src/components/Footer.tsx",
+      "src/components/home/sections.tsx",
+      "src/app/(site)/events/page.tsx"
+    ]
+  },
+  "t1nund99": {
+    "text": "Gallery",
+    "locations": [
+      "src/components/Footer.tsx",
+      "src/app/(site)/gallery/content-view.tsx",
+      "src/app/(site)/gallery/page.tsx",
+      "src/app/(site)/services/[slug]/content-view.tsx"
+    ]
+  },
+  "tp92gdx": {
+    "text": "Packages & Budget Estimator",
+    "locations": [
+      "src/components/Footer.tsx"
+    ]
+  },
+  "t1fc6u0m": {
+    "text": "Reviews",
+    "locations": [
+      "src/components/Footer.tsx",
+      "src/app/(site)/reviews/content-view.tsx",
+      "src/app/(site)/reviews/page.tsx"
+    ]
+  },
+  "t1toq3bn": {
+    "text": "Book Your Event",
+    "locations": [
+      "src/components/Footer.tsx",
+      "src/components/Header.tsx",
+      "src/components/decor.tsx",
+      "src/components/home/Hero.tsx",
+      "src/app/(site)/book/content-view.tsx",
+      "src/app/(site)/book/page.tsx"
+    ]
+  },
+  "t185h8rr": {
+    "text": "Track Booking",
+    "locations": [
+      "src/components/Footer.tsx",
+      "src/components/Header.tsx",
+      "src/app/(site)/track/content-view.tsx"
+    ]
+  },
+  "tw3fq2r": {
+    "text": "Contact",
+    "locations": [
+      "src/components/Footer.tsx",
+      "src/app/(site)/contact/content-view.tsx"
+    ]
+  },
+  "tvuj1a1": {
+    "text": "Team Login",
+    "locations": [
+      "src/components/Footer.tsx"
+    ]
+  },
+  "tfpc43n": {
+    "text": "Weddings, birthdays, party plots, grand entries and every celebration in between — designed and decorated with love in",
+    "locations": [
+      "src/components/Footer.tsx"
+    ]
+  },
+  "tva0mu3": {
+    "text": "Scan & follow",
+    "locations": [
+      "src/components/Footer.tsx"
+    ]
+  },
+  "t1pftzp3": {
+    "text": "Our Services",
+    "locations": [
+      "src/components/Footer.tsx",
+      "src/app/(site)/services/content-view.tsx",
+      "src/app/(site)/services/page.tsx"
+    ]
+  },
+  "t95478v": {
+    "text": "✦ Fog · Pyro · Car Entry",
+    "locations": [
+      "src/components/Footer.tsx"
+    ]
+  },
+  "t14k3d3p": {
+    "text": "Quick Links",
+    "locations": [
+      "src/components/Footer.tsx"
+    ]
+  },
+  "t1hatcp9": {
+    "text": "Get in Touch",
+    "locations": [
+      "src/components/Footer.tsx"
+    ]
+  },
+  "t1b9vjte": {
+    "text": "WhatsApp us anytime",
+    "locations": [
+      "src/components/Footer.tsx"
+    ]
+  },
+  "t12ynuov": {
+    "text": "Get décor ideas & festive offers",
+    "locations": [
+      "src/components/Footer.tsx"
+    ]
+  },
+  "t9mze5q": {
+    "text": "Email or WhatsApp number — no spam, promise.",
+    "locations": [
+      "src/components/Footer.tsx"
+    ]
+  },
+  "t1dhl3pl": {
+    "text": "We decorate across:",
+    "locations": [
+      "src/components/Footer.tsx"
+    ]
+  },
+  "t1q1tedb": {
+    "text": ". All rights reserved.",
+    "locations": [
+      "src/components/Footer.tsx"
+    ]
+  },
+  "t1iznfkh": {
+    "text": "Loading gallery…",
+    "locations": [
+      "src/components/GalleryFromUrl.tsx"
+    ]
+  },
+  "twnjk2s": {
+    "text": "All",
+    "locations": [
+      "src/components/GalleryGrid.tsx"
+    ]
+  },
+  "tkdkmdv": {
+    "text": "Open all 7 days · 9 AM – 9 PM",
+    "locations": [
+      "src/components/Header.tsx"
+    ]
+  },
+  "trnv8lx": {
+    "text": "Services",
+    "locations": [
+      "src/components/Header.tsx",
+      "src/app/(site)/services/[slug]/content-view.tsx",
+      "src/app/(site)/services/content-view.tsx"
+    ]
+  },
+  "t76dahu": {
+    "text": "From ₹",
+    "locations": [
+      "src/components/Header.tsx"
+    ]
+  },
+  "txww3vh": {
+    "text": "Grand Entries",
+    "locations": [
+      "src/components/Header.tsx",
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "tqnuxn9": {
+    "text": "+ flower shower, bubbles, confetti & dhol entries",
+    "locations": [
+      "src/components/Header.tsx"
+    ]
+  },
+  "t8qacx8": {
+    "text": "Explore entries",
+    "locations": [
+      "src/components/Header.tsx"
+    ]
+  },
+  "tajl68q": {
+    "text": "All services →",
+    "locations": [
+      "src/components/Header.tsx"
+    ]
+  },
+  "t73mkha": {
+    "text": "All services & grand entries →",
+    "locations": [
+      "src/components/Header.tsx"
+    ]
+  },
+  "tnubope": {
+    "text": "Login",
+    "locations": [
+      "src/components/HeaderAuth.tsx"
+    ]
+  },
+  "t2ec1v1": {
+    "text": "My Bookings",
+    "locations": [
+      "src/components/HeaderAuth.tsx"
+    ]
+  },
+  "t1pbhrck": {
+    "text": "Admin",
+    "locations": [
+      "src/components/HeaderAuth.tsx"
+    ]
+  },
+  "tdr1w9p": {
+    "text": "Login / Sign up",
+    "locations": [
+      "src/components/HeaderAuth.tsx"
+    ]
+  },
+  "tm4cs00": {
+    "text": "Admin Dashboard",
+    "locations": [
+      "src/components/HeaderAuth.tsx"
+    ]
+  },
+  "t11l94wb": {
+    "text": "Logout",
+    "locations": [
+      "src/components/HeaderAuth.tsx"
+    ]
+  },
+  "t16j517i": {
+    "text": "Event Management",
+    "locations": [
+      "src/components/Logo.tsx",
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "t8s4sum": {
+    "text": "Starting at",
+    "locations": [
+      "src/components/PackageCard.tsx"
+    ]
+  },
+  "t7amdws": {
+    "text": "Book this package",
+    "locations": [
+      "src/components/PackageCard.tsx"
+    ]
+  },
+  "tila5ov": {
+    "text": "Ask on WhatsApp",
+    "locations": [
+      "src/components/PackageCard.tsx",
+      "src/components/forms.tsx",
+      "src/app/(site)/events/[slug]/content-view.tsx"
+    ]
+  },
+  "tn0mxf2": {
+    "text": "Home",
+    "locations": [
+      "src/components/decor.tsx",
+      "src/app/(site)/events/[slug]/content-view.tsx",
+      "src/app/(site)/services/[slug]/content-view.tsx"
+    ]
+  },
+  "t1c92kyt": {
+    "text": "Call Now",
+    "locations": [
+      "src/components/decor.tsx",
+      "src/app/(site)/contact/content-view.tsx"
+    ]
+  },
+  "t1redtah": {
+    "text": "Ready to turn your dream into decoration?",
+    "locations": [
+      "src/components/decor.tsx"
+    ]
+  },
+  "t19f2r1j": {
+    "text": "Tell us your date and idea — we'll design, decorate and deliver on time.",
+    "locations": [
+      "src/components/decor.tsx"
+    ]
+  },
+  "t1g3grhk": {
+    "text": "Let's celebrate!",
+    "locations": [
+      "src/components/decor.tsx"
+    ]
+  },
+  "tersxy1": {
+    "text": "WhatsApp Us",
+    "locations": [
+      "src/components/decor.tsx"
+    ]
+  },
+  "tq0t6k8": {
+    "text": "Thank you",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "t19jrcas": {
+    "text": "! Tap below to send your enquiry straight to our WhatsApp — or just wait, we'll call you back shortly.",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "t1csyi3o": {
+    "text": "Follow up on WhatsApp",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "t1mmstx3": {
+    "text": "Your name *",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "t19wis1a": {
+    "text": "Mobile number *",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "t1nlw872": {
+    "text": "I'm interested in",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "tcvkeeu": {
+    "text": "General enquiry",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "t1e6vjpp": {
+    "text": "Fog / Pyro / Car Entry",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "txeryg4": {
+    "text": "Corporate event",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "t1h5358q": {
+    "text": "Something custom",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "t4wpdlk": {
+    "text": "Tell us about your event *",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "tffjwc": {
+    "text": "Send Message",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "t1k8pl37": {
+    "text": "Expect a call from",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "t1mlfzn5": {
+    "text": "at your preferred time. Want a faster reply? Send this on WhatsApp:",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "tq15i6m": {
+    "text": "Send on WhatsApp",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "t1xqm018": {
+    "text": "Anytime",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "tinkory": {
+    "text": "Morning (9 AM – 12 PM)",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "t15x8043": {
+    "text": "Afternoon (12 – 4 PM)",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "tjlmpvd": {
+    "text": "Evening (4 – 9 PM)",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "t1fi020o": {
+    "text": "Request a Callback",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "tvt7omq": {
+    "text": "Tap below to send your review to our WhatsApp — we'll publish it on the website after a quick check.",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "two8si8": {
+    "text": "Send review on WhatsApp",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "tpvkh3j": {
+    "text": "Your rating",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "t142k4ma": {
+    "text": "City",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "tfnwik8": {
+    "text": "Your experience *",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "t1chl1bb": {
+    "text": "Submit Review",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "tltkdpp": {
+    "text": "Booking ID",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "t391cj4": {
+    "text": "Mobile number",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "t95ckws": {
+    "text": "Track",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "t56ee40": {
+    "text": "Booking",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "t1t0vsjo": {
+    "text": "This booking was cancelled. Please contact us if this is unexpected.",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "t1jn1inz": {
+    "text": "Message from our team",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "tggjuyh": {
+    "text": "Date",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "tosf0rg": {
+    "text": "Venue",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "tvpb928": {
+    "text": "Guests",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "t1517hnl": {
+    "text": "(final quote shared by our team)",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "t6mplg2": {
+    "text": "New booking",
+    "locations": [
+      "src/components/forms.tsx"
+    ]
+  },
+  "tbu9hr6": {
+    "text": "The Dream Decors — Event Management & Balloon Decoration in Kadapa",
+    "locations": [
+      "src/components/home/Hero.tsx"
+    ]
+  },
+  "t1onrz1y": {
+    "text": "Management",
+    "locations": [
+      "src/components/home/Hero.tsx"
+    ]
+  },
+  "t1pdjz4n": {
+    "text": "· loved by",
+    "locations": [
+      "src/components/home/Hero.tsx"
+    ]
+  },
+  "t11a2tsq": {
+    "text": "+ families",
+    "locations": [
+      "src/components/home/Hero.tsx"
+    ]
+  },
+  "tywhq7m": {
+    "text": "A peek at our",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "tpexppc": {
+    "text": "work",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "tuh6ie3": {
+    "text": "View full gallery",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t11j1d9d": {
+    "text": "Make an entry they'll",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "tlt9rq2": {
+    "text": "never forget",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t8mlg9m": {
+    "text": "Fog Entry, Pyro Entry and Car Entry — our signature showstoppers, handled safely by trained operators.",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t1e3vb05": {
+    "text": "Add to my event",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "tk3ircf": {
+    "text": "Events We Cover",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t1rejtsk": {
+    "text": "Every celebration,",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "tru2i05": {
+    "text": "beautifully covered",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "tuk5op4": {
+    "text": "Weddings, birthday parties, grand entries, indoor & outdoor events, corporate functions and every tradition in between.",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t1ffb0hq": {
+    "text": "Plan this",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t1blpm44": {
+    "text": "On-time setups",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t8yzftm": {
+    "text": "Why Choose Us",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "tb58geu": {
+    "text": "Décor that feels",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t3l2rk2": {
+    "text": "like a dream",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t1souazx": {
+    "text": "Creative Designs · Professional Team · On-Time Service · Affordable Packages — the four promises printed on our card, and a few more we live by.",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "tsbrv5y": {
+    "text": "Real celebrations,",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t1nn6jis": {
+    "text": "real memories",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "tag4qec": {
+    "text": "A few of the weddings, birthdays, entries and celebrations we've decorated recently.",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "tx0ua6g": {
+    "text": "View all events",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t1nn97gw": {
+    "text": "How It Works",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "tikakh6": {
+    "text": "From hello to",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t1bv192g": {
+    "text": "happily ever after",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t1yizhrj": {
+    "text": "Booking your décor is as easy as saying Hi!",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "tvrysa8": {
+    "text": "Affordable Packages",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t1yx6uaf": {
+    "text": "Packages for",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "tt1raud": {
+    "text": "every budget",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t19ie0yn": {
+    "text": "Transparent starting prices. Every package can be customised to your venue, theme and guest count.",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "tl8cgwo": {
+    "text": "Compare all packages",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "tuny6js": {
+    "text": "Try the budget estimator",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t1yic162": {
+    "text": "Trending Themes",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "tj23xtq": {
+    "text": "Pick a theme,",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t1tw8zgr": {
+    "text": "we'll do the magic",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t3wcakv": {
+    "text": "Popular looks our clients love — every one can be customised in your colours.",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t1ulhsxx": {
+    "text": "Happy Clients",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t1f3umkw": {
+    "text": "Smiles we've",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t1cdt2qu": {
+    "text": "decorated",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t1elrx7j": {
+    "text": "Read all reviews",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t1vv1l6x": {
+    "text": "Write a review",
+    "locations": [
+      "src/components/home/sections.tsx",
+      "src/app/(site)/reviews/content-view.tsx"
+    ]
+  },
+  "tsjsr9j": {
+    "text": "Scan the QR from our card to follow our latest setups, reels & offers.",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "tslxud1": {
+    "text": "Follow on Instagram",
+    "locations": [
+      "src/components/home/sections.tsx",
+      "src/app/(site)/contact/content-view.tsx"
+    ]
+  },
+  "tcmgpy0": {
+    "text": "FAQs",
+    "locations": [
+      "src/components/home/sections.tsx",
+      "src/app/(site)/contact/content-view.tsx",
+      "src/app/(site)/services/content-view.tsx"
+    ]
+  },
+  "t74ss2v": {
+    "text": "Questions?",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "tvqtdsi": {
+    "text": "We've got answers",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t1eywww2": {
+    "text": "Still unsure?",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t19p4535": {
+    "text": "Get a free callback",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "tbi75e5": {
+    "text": "Leave your number — we'll call you to discuss ideas, dates and budget. No obligation.",
+    "locations": [
+      "src/components/home/sections.tsx"
+    ]
+  },
+  "t1yis9i9": {
+    "text": "Event date",
+    "locations": [
+      "src/components/interactive.tsx"
+    ]
+  },
+  "t1qp7gs6": {
+    "text": "Check Availability",
+    "locations": [
+      "src/components/interactive.tsx"
+    ]
+  },
+  "t1st3j74": {
+    "text": "Book this date",
+    "locations": [
+      "src/components/interactive.tsx"
+    ]
+  },
+  "tlk73c5": {
+    "text": "It started with balloons",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "t1imzh1i": {
+    "text": "A love for colourful balloon décor at family birthdays — and the joy on every child's face.",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "t1b8c0zf": {
+    "text": "Homes & birthdays",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "t1054zo2": {
+    "text": "Word spread quickly. Room surprises, kids' themes and home parties across Kadapa followed.",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "td1kn4t": {
+    "text": "Weddings & stages",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "toa7iy3": {
+    "text": "We grew into full wedding, flower and stage décor — Haldi to reception, Nikah to Walima.",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "tbs77qq": {
+    "text": "Fog, Pyro and Car entries joined our signature list for unforgettable arrivals.",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "tdtfi1j": {
+    "text": "Across the district",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "tlvb2nu": {
+    "text": "Today we decorate across YSR Kadapa district and travel to nearby cities for celebrations big and small.",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "t1wwt70r": {
+    "text": "Our Mission",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "t11ntlq9": {
+    "text": "To make every celebration feel like a dream — with creative, affordable and on-time décor that families remember forever.",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "tu5rghr": {
+    "text": "Our Vision",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "t114b7g": {
+    "text": "To be the most loved event decoration brand in Rayalaseema, known for warmth, creativity and trust.",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "tujxpu9": {
+    "text": "Our Values",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "trdeie8": {
+    "text": "Honest pricing, respect for every culture and tradition, safety first, and treating every event like our own family function.",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "t1q26ica": {
+    "text": "The faces behind the magic",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "tonrqou": {
+    "text": "About",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "tq3k4g": {
+    "text": "Our Story",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "t12tn2ga": {
+    "text": "Two dreamers,",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "tl55rsz": {
+    "text": "one colourful idea",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "t1fez64o": {
+    "text": "The two smiling faces on our visiting card aren't just mascots — they represent the heart of The Dream Decors. What began with balloon décor for family birthdays has grown into a full event management company serving weddings, birthdays, party plots, ceremonies, corporate events and festivals.",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "tzyj11p": {
+    "text": "One of us brings the eye for colour, fabric, flowers and themes. The other makes sure every balloon, light, fog machine and pyro fountain is set up perfectly — and on time. Together, with our professional team, we turn your ideas into décor that looks even better than the picture in your head.",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "t1d4cwe2": {
+    "text": "Meet the Team",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "t1n8fpoo": {
+    "text": "Say hi to",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "tbesudg": {
+    "text": "the dream team",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "t3yp1ho": {
+    "text": "The faces you see on our card lead every project personally — from first call to final balloon.",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "ttrapwp": {
+    "text": "The Creative Heart",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "t1tlcge6": {
+    "text": "Colour palettes, fabric draping, flower walls and theme ideas — she designs every setup to feel personal, elegant and photo-ready.",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "t1dg26o2": {
+    "text": "The Execution Expert",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "thbmcw8": {
+    "text": "Logistics, team coordination, lighting and Fog/Pyro/Car entries — he makes sure everything is ready well before the guests arrive.",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "t1w6221a": {
+    "text": "…plus a",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "talnugf": {
+    "text": "professional team",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "t12q51xw": {
+    "text": "of decorators, florists, balloon artists and effect operators.",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "tcog6il": {
+    "text": "Our Journey",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "thqsh0o": {
+    "text": "From balloons to",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "t1eofrke": {
+    "text": "grand celebrations",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "t1yrhdwq": {
+    "text": "Service Areas",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "tfb1ynm": {
+    "text": "Proudly from",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "t3pbaia": {
+    "text": "We decorate across YSR Kadapa district and travel to nearby cities for weddings and large events.",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "ts95lil": {
+    "text": "Get in touch",
+    "locations": [
+      "src/app/(site)/about/content-view.tsx"
+    ]
+  },
+  "t1el0tt4": {
+    "text": "Meet The Dream Decors — a passionate event management & balloon decoration team from Kadapa that turns your moments into beautiful memories.",
+    "locations": [
+      "src/app/(site)/about/page.tsx"
+    ]
+  },
+  "t1at7bbl": {
+    "text": "Let's make it magical",
+    "locations": [
+      "src/app/(site)/book/content-view.tsx"
+    ]
+  },
+  "t15txxav": {
+    "text": "Four quick steps — check your date, choose your décor and get an instant estimate. We'll confirm everything personally.",
+    "locations": [
+      "src/app/(site)/book/content-view.tsx"
+    ]
+  },
+  "tb82vrs": {
+    "text": "Book",
+    "locations": [
+      "src/app/(site)/book/content-view.tsx"
+    ]
+  },
+  "t1ib9o5c": {
+    "text": "Book wedding, birthday, party plot, stage, entry, indoor & outdoor decoration with The Dream Decors, Kadapa. Instant estimate and date availability.",
+    "locations": [
+      "src/app/(site)/book/page.tsx"
+    ]
+  },
+  "t1v0pybu": {
+    "text": "Open all 7 days",
+    "locations": [
+      "src/app/(site)/contact/content-view.tsx"
+    ]
+  },
+  "tujr16r": {
+    "text": "Quick replies & photos",
+    "locations": [
+      "src/app/(site)/contact/content-view.tsx"
+    ]
+  },
+  "t4bnti3": {
+    "text": "Instagram",
+    "locations": [
+      "src/app/(site)/contact/content-view.tsx"
+    ]
+  },
+  "tv7n5h3": {
+    "text": "Latest setups & reels",
+    "locations": [
+      "src/app/(site)/contact/content-view.tsx"
+    ]
+  },
+  "tpghiva": {
+    "text": "Location",
+    "locations": [
+      "src/app/(site)/contact/content-view.tsx"
+    ]
+  },
+  "t1rb899o": {
+    "text": "We come to your venue",
+    "locations": [
+      "src/app/(site)/contact/content-view.tsx"
+    ]
+  },
+  "t14gzmid": {
+    "text": "Contact Us",
+    "locations": [
+      "src/app/(site)/contact/content-view.tsx",
+      "src/app/(site)/contact/page.tsx"
+    ]
+  },
+  "t1ce1uko": {
+    "text": "Let's plan something beautiful",
+    "locations": [
+      "src/app/(site)/contact/content-view.tsx"
+    ]
+  },
+  "tkfsxku": {
+    "text": "Call, WhatsApp, DM on Instagram or drop us a message — we usually respond within a few hours.",
+    "locations": [
+      "src/app/(site)/contact/content-view.tsx"
+    ]
+  },
+  "tk55rs6": {
+    "text": "Say hi!",
+    "locations": [
+      "src/app/(site)/contact/content-view.tsx"
+    ]
+  },
+  "t705o9l": {
+    "text": "Send us a message",
+    "locations": [
+      "src/app/(site)/contact/content-view.tsx"
+    ]
+  },
+  "t1q3vrcp": {
+    "text": "Tell us about your celebration and we'll get back with ideas and a quote.",
+    "locations": [
+      "src/app/(site)/contact/content-view.tsx"
+    ]
+  },
+  "t1vw0qew": {
+    "text": "Business hours",
+    "locations": [
+      "src/app/(site)/contact/content-view.tsx"
+    ]
+  },
+  "t1hz6788": {
+    "text": "Request a callback",
+    "locations": [
+      "src/app/(site)/contact/content-view.tsx"
+    ]
+  },
+  "t1oc3n55": {
+    "text": "We'll call you at your preferred time.",
+    "locations": [
+      "src/app/(site)/contact/content-view.tsx"
+    ]
+  },
+  "tzk3rmd": {
+    "text": "Where we work",
+    "locations": [
+      "src/app/(site)/contact/content-view.tsx"
+    ]
+  },
+  "t344q7b": {
+    "text": "We bring the décor",
+    "locations": [
+      "src/app/(site)/contact/content-view.tsx"
+    ]
+  },
+  "tsmygbz": {
+    "text": "to you",
+    "locations": [
+      "src/app/(site)/contact/content-view.tsx"
+    ]
+  },
+  "t1kkukbq": {
+    "text": "Based in Kadapa — decorating homes, halls, party plots and venues across the region.",
+    "locations": [
+      "src/app/(site)/contact/content-view.tsx"
+    ]
+  },
+  "t1oq6uqd": {
+    "text": "Before you",
+    "locations": [
+      "src/app/(site)/contact/content-view.tsx"
+    ]
+  },
+  "t7c6olu": {
+    "text": "ask",
+    "locations": [
+      "src/app/(site)/contact/content-view.tsx"
+    ]
+  },
+  "tbb8r1q": {
+    "text": "Our Events",
+    "locations": [
+      "src/app/(site)/events/[slug]/content-view.tsx",
+      "src/app/(site)/events/content-view.tsx"
+    ]
+  },
+  "tj01h7l": {
+    "text": "The story",
+    "locations": [
+      "src/app/(site)/events/[slug]/content-view.tsx"
+    ]
+  },
+  "t138mf6k": {
+    "text": "Highlights",
+    "locations": [
+      "src/app/(site)/events/[slug]/content-view.tsx"
+    ]
+  },
+  "t1l4mw9c": {
+    "text": "Photos",
+    "locations": [
+      "src/app/(site)/events/[slug]/content-view.tsx"
+    ]
+  },
+  "tg2zc6": {
+    "text": "Services used",
+    "locations": [
+      "src/app/(site)/events/[slug]/content-view.tsx"
+    ]
+  },
+  "twzuc1b": {
+    "text": "Love this look?",
+    "locations": [
+      "src/app/(site)/events/[slug]/content-view.tsx"
+    ]
+  },
+  "tko8kpg": {
+    "text": "Plan a similar event",
+    "locations": [
+      "src/app/(site)/events/[slug]/content-view.tsx"
+    ]
+  },
+  "t17w699q": {
+    "text": "We'll recreate this style for your venue, colours and budget.",
+    "locations": [
+      "src/app/(site)/events/[slug]/content-view.tsx"
+    ]
+  },
+  "t1dd3cos": {
+    "text": "Book similar décor",
+    "locations": [
+      "src/app/(site)/events/[slug]/content-view.tsx"
+    ]
+  },
+  "tmb6vvl": {
+    "text": "More Events",
+    "locations": [
+      "src/app/(site)/events/[slug]/content-view.tsx"
+    ]
+  },
+  "tnonre0": {
+    "text": "Keep",
+    "locations": [
+      "src/app/(site)/events/[slug]/content-view.tsx"
+    ]
+  },
+  "t14ijvvz": {
+    "text": "exploring",
+    "locations": [
+      "src/app/(site)/events/[slug]/content-view.tsx"
+    ]
+  },
+  "t1fi75bm": {
+    "text": "Event not found",
+    "locations": [
+      "src/app/(site)/events/[slug]/page.tsx"
+    ]
+  },
+  "tzllupa": {
+    "text": "Featured stories",
+    "locations": [
+      "src/app/(site)/events/content-view.tsx"
+    ]
+  },
+  "t1hjbet6": {
+    "text": "Guests wowed",
+    "locations": [
+      "src/app/(site)/events/content-view.tsx"
+    ]
+  },
+  "tjb4cx3": {
+    "text": "Towns & cities",
+    "locations": [
+      "src/app/(site)/events/content-view.tsx"
+    ]
+  },
+  "t3ka3x1": {
+    "text": "Event categories",
+    "locations": [
+      "src/app/(site)/events/content-view.tsx"
+    ]
+  },
+  "t1dr5peo": {
+    "text": "Celebrations we've organised",
+    "locations": [
+      "src/app/(site)/events/content-view.tsx"
+    ]
+  },
+  "t2fewrq": {
+    "text": "A showcase of weddings, birthdays, party plots, entries, indoor & outdoor events we've designed and decorated. Filter by category or search by place.",
+    "locations": [
+      "src/app/(site)/events/content-view.tsx"
+    ]
+  },
+  "tr8pfp0": {
+    "text": "Weddings, birthdays, party plots, grand entries, indoor & outdoor events organised and decorated by The Dream Decors across Kadapa district.",
+    "locations": [
+      "src/app/(site)/events/page.tsx"
+    ]
+  },
+  "t6b2c9z": {
+    "text": "Moments we've decorated",
+    "locations": [
+      "src/app/(site)/gallery/content-view.tsx"
+    ]
+  },
+  "t1yqtc58": {
+    "text": "Wedding · Birthday · Party Plot · Entry · Indoor · Outdoor — plus our signature Fog, Pyro & Car grand entries. Tap any photo to view it full screen.",
+    "locations": [
+      "src/app/(site)/gallery/content-view.tsx"
+    ]
+  },
+  "t1fiaoiy": {
+    "text": "Loved what you saw?",
+    "locations": [
+      "src/app/(site)/gallery/content-view.tsx"
+    ]
+  },
+  "t1n2qva9": {
+    "text": "Let's create something just as beautiful for your celebration.",
+    "locations": [
+      "src/app/(site)/gallery/content-view.tsx"
+    ]
+  },
+  "t5viwz7": {
+    "text": "Photos of wedding, birthday, party plot, entry, indoor, outdoor decorations and grand entries by The Dream Decors, Kadapa.",
+    "locations": [
+      "src/app/(site)/gallery/page.tsx"
+    ]
+  },
+  "t19dyed4": {
+    "text": "Packages",
+    "locations": [
+      "src/app/(site)/packages/content-view.tsx"
+    ]
+  },
+  "t1uryp03": {
+    "text": "Affordable for every celebration",
+    "locations": [
+      "src/app/(site)/packages/content-view.tsx"
+    ]
+  },
+  "t1i2jdp7": {
+    "text": "Clear starting prices for our most-loved setups. Every package can be customised — or build your own with the estimator below.",
+    "locations": [
+      "src/app/(site)/packages/content-view.tsx"
+    ]
+  },
+  "tzg3vl2": {
+    "text": "Budget estimator",
+    "locations": [
+      "src/app/(site)/packages/content-view.tsx"
+    ]
+  },
+  "t12prv08": {
+    "text": "Included with every package",
+    "locations": [
+      "src/app/(site)/packages/content-view.tsx"
+    ]
+  },
+  "taougxy": {
+    "text": "Budget Estimator",
+    "locations": [
+      "src/app/(site)/packages/content-view.tsx"
+    ]
+  },
+  "tx2c9qm": {
+    "text": "Plan your budget",
+    "locations": [
+      "src/app/(site)/packages/content-view.tsx"
+    ]
+  },
+  "tt3ws3c": {
+    "text": "in 30 seconds",
+    "locations": [
+      "src/app/(site)/packages/content-view.tsx"
+    ]
+  },
+  "tv7kz9q": {
+    "text": "Choose your event, guests and décor — see a transparent estimate instantly, then book or get a WhatsApp quote.",
+    "locations": [
+      "src/app/(site)/packages/content-view.tsx"
+    ]
+  },
+  "ttj1unz": {
+    "text": "Add-ons",
+    "locations": [
+      "src/app/(site)/packages/content-view.tsx"
+    ]
+  },
+  "t14gctjq": {
+    "text": "Add-on",
+    "locations": [
+      "src/app/(site)/packages/content-view.tsx"
+    ]
+  },
+  "t1dnvcne": {
+    "text": "price list",
+    "locations": [
+      "src/app/(site)/packages/content-view.tsx"
+    ]
+  },
+  "tnj9tmw": {
+    "text": "Mix and match with any package. Prices are starting rates.",
+    "locations": [
+      "src/app/(site)/packages/content-view.tsx"
+    ]
+  },
+  "ta1fy8o": {
+    "text": "Packages & Pricing",
+    "locations": [
+      "src/app/(site)/packages/page.tsx"
+    ]
+  },
+  "t40lac": {
+    "text": "Affordable decoration packages for birthdays, weddings, grand entries, ceremonies & corporate events in Kadapa — plus an instant budget estimator.",
+    "locations": [
+      "src/app/(site)/packages/page.tsx"
+    ]
+  },
+  "t1q7cx0o": {
+    "text": "Kind words from happy families",
+    "locations": [
+      "src/app/(site)/reviews/content-view.tsx"
+    ]
+  },
+  "t1d2mas0": {
+    "text": "Real experiences from weddings, birthdays, surprises and celebrations we've decorated.",
+    "locations": [
+      "src/app/(site)/reviews/content-view.tsx"
+    ]
+  },
+  "t9ket0l": {
+    "text": "Based on",
+    "locations": [
+      "src/app/(site)/reviews/content-view.tsx"
+    ]
+  },
+  "t14yxn8v": {
+    "text": "approved reviews",
+    "locations": [
+      "src/app/(site)/reviews/content-view.tsx"
+    ]
+  },
+  "tern0un": {
+    "text": "Thank you for the love!",
+    "locations": [
+      "src/app/(site)/reviews/content-view.tsx"
+    ]
+  },
+  "t1xvy9s6": {
+    "text": "Your words help other families trust us with their special day — and they make our whole team smile.",
+    "locations": [
+      "src/app/(site)/reviews/content-view.tsx"
+    ]
+  },
+  "t1hnk4rv": {
+    "text": "Celebrated with us?",
+    "locations": [
+      "src/app/(site)/reviews/content-view.tsx"
+    ]
+  },
+  "tvdprrt": {
+    "text": "Reviews appear after a quick check by our team.",
+    "locations": [
+      "src/app/(site)/reviews/content-view.tsx"
+    ]
+  },
+  "t4wx192": {
+    "text": "Read reviews from families and businesses who celebrated with The Dream Decors in Kadapa — and share your own experience.",
+    "locations": [
+      "src/app/(site)/reviews/page.tsx"
+    ]
+  },
+  "t1jbtd7r": {
+    "text": "Book this service",
+    "locations": [
+      "src/app/(site)/services/[slug]/content-view.tsx"
+    ]
+  },
+  "t1f48inr": {
+    "text": "WhatsApp quote",
+    "locations": [
+      "src/app/(site)/services/[slug]/content-view.tsx"
+    ]
+  },
+  "t1w1ql1x": {
+    "text": "About this service",
+    "locations": [
+      "src/app/(site)/services/[slug]/content-view.tsx"
+    ]
+  },
+  "t8202f3": {
+    "text": "Designed around",
+    "locations": [
+      "src/app/(site)/services/[slug]/content-view.tsx"
+    ]
+  },
+  "t1gcknxn": {
+    "text": "your story",
+    "locations": [
+      "src/app/(site)/services/[slug]/content-view.tsx"
+    ]
+  },
+  "t18hzmfj": {
+    "text": "What's included",
+    "locations": [
+      "src/app/(site)/services/[slug]/content-view.tsx"
+    ]
+  },
+  "tqnumvt": {
+    "text": "Perfect for",
+    "locations": [
+      "src/app/(site)/services/[slug]/content-view.tsx"
+    ]
+  },
+  "t80mhlu": {
+    "text": "Questions",
+    "locations": [
+      "src/app/(site)/services/[slug]/content-view.tsx"
+    ]
+  },
+  "txibok7": {
+    "text": "Starting from",
+    "locations": [
+      "src/app/(site)/services/[slug]/content-view.tsx"
+    ]
+  },
+  "t1651goe": {
+    "text": "Final price depends on venue, size & design.",
+    "locations": [
+      "src/app/(site)/services/[slug]/content-view.tsx"
+    ]
+  },
+  "txl0gk0": {
+    "text": "Get a quote",
+    "locations": [
+      "src/app/(site)/services/[slug]/content-view.tsx"
+    ]
+  },
+  "tzeu8ld": {
+    "text": "Add a grand entry",
+    "locations": [
+      "src/app/(site)/services/[slug]/content-view.tsx"
+    ]
+  },
+  "tbx38sd": {
+    "text": "Explore More",
+    "locations": [
+      "src/app/(site)/services/[slug]/content-view.tsx"
+    ]
+  },
+  "tukzedx": {
+    "text": "Other",
+    "locations": [
+      "src/app/(site)/services/[slug]/content-view.tsx"
+    ]
+  },
+  "t1obpnhx": {
+    "text": "services",
+    "locations": [
+      "src/app/(site)/services/[slug]/content-view.tsx"
+    ]
+  },
+  "tq5w460": {
+    "text": "View",
+    "locations": [
+      "src/app/(site)/services/[slug]/content-view.tsx"
+    ]
+  },
+  "t1og439l": {
+    "text": "Service not found",
+    "locations": [
+      "src/app/(site)/services/[slug]/page.tsx"
+    ]
+  },
+  "tfgaahw": {
+    "text": "Custom decorations for every occasion",
+    "locations": [
+      "src/app/(site)/services/content-view.tsx"
+    ]
+  },
+  "ti8qz2v": {
+    "text": "Eight signature decoration services, show-stopping grand entries and every add-on you need — planned, delivered and decorated by one passionate team.",
+    "locations": [
+      "src/app/(site)/services/content-view.tsx"
+    ]
+  },
+  "t1eklb0k": {
+    "text": "Service",
+    "locations": [
+      "src/app/(site)/services/content-view.tsx"
+    ]
+  },
+  "t1a2r61u": {
+    "text": "Full details",
+    "locations": [
+      "src/app/(site)/services/content-view.tsx"
+    ]
+  },
+  "t1xhjfg0": {
+    "text": "Book now",
+    "locations": [
+      "src/app/(site)/services/content-view.tsx"
+    ]
+  },
+  "tl7fjj0": {
+    "text": "Additional Services",
+    "locations": [
+      "src/app/(site)/services/content-view.tsx"
+    ]
+  },
+  "t4dwmav": {
+    "text": "Everything else,",
+    "locations": [
+      "src/app/(site)/services/content-view.tsx"
+    ]
+  },
+  "t11vgmap": {
+    "text": "handled for you",
+    "locations": [
+      "src/app/(site)/services/content-view.tsx"
+    ]
+  },
+  "t1eznqnz": {
+    "text": "Make your celebration complete — we coordinate lighting, sound, photography, cakes, gifts, entertainment and more.",
+    "locations": [
+      "src/app/(site)/services/content-view.tsx"
+    ]
+  },
+  "t1397uds": {
+    "text": "Good to know",
+    "locations": [
+      "src/app/(site)/services/content-view.tsx"
+    ]
+  },
+  "twyn5cb": {
+    "text": "Wedding, flower, birthday, party plot, entry, stage, indoor and outdoor decorations, plus Fog, Pyro & Car grand entries and add-on services — The Dream Decors, Kadapa.",
+    "locations": [
+      "src/app/(site)/services/page.tsx"
+    ]
+  },
+  "t997f95": {
+    "text": "Your celebration, step by step",
+    "locations": [
+      "src/app/(site)/track/content-view.tsx"
+    ]
+  },
+  "tjxckej": {
+    "text": "Enter the booking ID you received (e.g. DD-AB12CD) and the mobile number you booked with.",
+    "locations": [
+      "src/app/(site)/track/content-view.tsx"
+    ]
+  },
+  "t1gvn2h3": {
+    "text": "Book an event",
+    "locations": [
+      "src/app/(site)/track/content-view.tsx"
+    ]
+  },
+  "tjip9xk": {
+    "text": "Track Your Booking",
+    "locations": [
+      "src/app/(site)/track/page.tsx"
+    ]
+  },
+  "tr37lly": {
+    "text": "Check the status of your decoration booking with The Dream Decors using your booking ID.",
+    "locations": [
+      "src/app/(site)/track/page.tsx"
+    ]
+  }
+}

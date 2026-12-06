@@ -1,4 +1,7 @@
+"use client";
 /* eslint-disable @next/next/no-img-element */
+import { resolveImage } from "@/lib/cms/images";
+import { useSiteContent } from "@/lib/cms/context";
 import type { ImgHTMLAttributes } from "react";
 
 /**
@@ -17,5 +20,7 @@ function withBase(src?: string | Blob) {
 }
 
 export function Img({ alt, loading = "lazy", decoding = "async", src, ...rest }: ImgHTMLAttributes<HTMLImageElement> & { alt: string }) {
-  return <img alt={alt} loading={loading} decoding={decoding} src={withBase(src)} {...rest} />;
+  const { data } = useSiteContent();
+  const resolved = typeof src === "string" ? resolveImage(src, data.images) : src;
+  return <img alt={alt} loading={loading} decoding={decoding} src={withBase(resolved)} {...rest} />;
 }

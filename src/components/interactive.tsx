@@ -1,4 +1,6 @@
 "use client";
+import { CmsText } from "@/lib/cms/context";
+import { useSiteContent } from "@/lib/cms/context";
 
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
@@ -42,7 +44,7 @@ export function CountUp({ value, suffix = "", duration = 1800 }: { value: number
   return (
     <span ref={ref}>
       {v.toLocaleString("en-IN")}
-      {suffix}
+      <CmsText>{suffix}</CmsText>
     </span>
   );
 }
@@ -80,10 +82,10 @@ export function TestimonialSlider({ reviews }: { reviews: SlideReview[] }) {
         <div className="flex transition-transform duration-700 ease-out" style={{ transform: `translateX(-${(idx * 100) / per}%)` }}>
           {reviews.map((r) => (
             <div key={r.id} className="w-full shrink-0 px-3 md:w-1/2 lg:w-1/3">
-              <figure className="relative flex h-full flex-col rounded-3xl bg-white p-7 shadow-[0_18px_40px_-22px_rgba(94,22,27,0.45)] ring-1 ring-maroon-100">
+              <figure data-cms-card className="relative flex h-full flex-col rounded-3xl bg-white p-7 shadow-[0_18px_40px_-22px_rgba(94,22,27,0.45)] ring-1 ring-maroon-100">
                 <Quote className="absolute right-6 top-6 h-10 w-10 text-sun-300" />
                 <Stars rating={r.rating} />
-                <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-ink/80">“{r.message}”</blockquote>
+                <blockquote className="mt-4 flex-1 text-[15px] leading-relaxed text-ink/80">“<CmsText>{r.message}</CmsText>”</blockquote>
                 <figcaption className="mt-6 flex items-center gap-3 border-t border-maroon-50 pt-5">
                   <span className="grid h-12 w-12 place-items-center rounded-full bg-maroon-700 font-display text-lg font-bold text-sun-300">
                     {r.name
@@ -94,7 +96,7 @@ export function TestimonialSlider({ reviews }: { reviews: SlideReview[] }) {
                       .join("")}
                   </span>
                   <span>
-                    <span className="block font-semibold text-ink">{r.name}</span>
+                    <span className="block font-semibold text-ink"><CmsText>{r.name}</CmsText></span>
                     <span className="block text-xs text-ink/55">
                       {[r.eventType, r.location].filter(Boolean).join(" · ")}
                     </span>
@@ -139,6 +141,9 @@ export function useTodayIST() {
 type AvailState = { ok: true; status: "unconfirmed"; left: number; date: string } | { ok: false; error: string } | null;
 
 export function AvailabilityChecker() {
+  const { data: websiteContent } = useSiteContent();
+  const eventTypes = websiteContent.catalog.eventTypes;
+
   const [type, setType] = useState("birthday");
   const [date, setDate] = useState("");
   const min = useTodayIST();
@@ -159,22 +164,21 @@ export function AvailabilityChecker() {
     <div className="rounded-[2rem] bg-white p-4 shadow-[0_30px_60px_-25px_rgba(94,22,27,0.5)] ring-1 ring-maroon-100 sm:p-5">
       <div className="grid gap-3 md:grid-cols-[1.2fr_1fr_auto] md:items-end">
         <div>
-          <label className="label" htmlFor="av-type">What are you celebrating?</label>
+          <label className="label" htmlFor="av-type"><CmsText id="t19ff9o5">{"What are you celebrating?"}</CmsText></label>
           <select id="av-type" className="field" value={type} onChange={(e) => setType(e.target.value)}>
             {eventTypes.map((t) => (
               <option key={t.value} value={t.value}>
-                {t.label}
+                <CmsText>{t.label}</CmsText>
               </option>
             ))}
           </select>
         </div>
         <div>
-          <label className="label" htmlFor="av-date">Event date</label>
+          <label className="label" htmlFor="av-date"><CmsText id="t1yis9i9">{"Event date"}</CmsText></label>
           <input id="av-date" type="date" min={min} className="field" value={date} onChange={(e) => { setDate(e.target.value); setRes(null); }} />
         </div>
         <button type="button" onClick={onCheck} disabled={!date || pending} className="btn btn-maroon h-[52px]">
-          {pending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Search className="h-5 w-5" />} Check Availability
-        </button>
+          {pending ? <Loader2 className="h-5 w-5 animate-spin" /> : <Search className="h-5 w-5" />} <CmsText id="t1qp7gs6">{"Check Availability"}</CmsText></button>
       </div>
       {res && (
         <div className="mt-4 animate-pop">
@@ -188,12 +192,11 @@ export function AvailabilityChecker() {
               </p>
               {(
                 <Link href={`/book?type=${type}&date=${res.date}`} className="btn btn-maroon btn-sm">
-                  <CalendarCheck className="h-4 w-4" /> Book this date
-                </Link>
+                  <CalendarCheck className="h-4 w-4" /> <CmsText id="t1st3j74">{"Book this date"}</CmsText></Link>
               )}
             </div>
           ) : (
-            <p className="rounded-2xl bg-red-50 p-4 text-sm font-medium text-red-700">{res.error}</p>
+            <p className="rounded-2xl bg-red-50 p-4 text-sm font-medium text-red-700"><CmsText>{res.error}</CmsText></p>
           )}
         </div>
       )}

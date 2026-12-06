@@ -14,6 +14,7 @@
  */
 
 import { addons, budgets, coreServices, eventTypes, levels, referralSources, timeSlots, venueTypes } from "./catalog";
+import type { SiteContent } from "./cms/defaults";
 import { estimateCost } from "./pricing";
 import { firebaseEnabled, getFirebaseDb } from "./firebase";
 import { addDoc, collection, getDocs, limit, query, serverTimestamp, where } from "firebase/firestore";
@@ -128,7 +129,10 @@ export type BookingInput = {
   userEmail?: string;
 };
 
-export async function createBooking(input: BookingInput): Promise<ActionResult<{ code: string; low: number; high: number; total: number }>> {
+const defaultBookingCatalog = { addons, budgets, coreServices, eventTypes, levels, referralSources, timeSlots, venueTypes };
+
+export async function createBooking(input: BookingInput, pricing?: SiteContent["catalog"]): Promise<ActionResult<{ code: string; low: number; high: number; total: number }>> {
+  const { addons, budgets, coreServices, eventTypes, levels, referralSources, timeSlots, venueTypes } = pricing ?? defaultBookingCatalog;
   const fields: Record<string, string> = {};
   const name = str(input.name, 120);
   if (name.length < 2) fields.name = "Please enter your name.";
@@ -148,7 +152,7 @@ export async function createBooking(input: BookingInput): Promise<ActionResult<{
   const level = pick(input.level, levels.map((l) => l.value)) ?? "simple";
   const venueType = pick(input.venueType, venueTypes.map((v) => v.value)) ?? "indoor";
   const guests = Math.max(1, Math.min(10000, Math.round(Number(input.guests) || 100)));
-  const est = estimateCost({ eventType, guests, venueType, level, services, addons: addonIds });
+  const est = estimateCost({ eventType, guests, venueType, level, services, addons: addonIds }, pricing);
 
   const code = makeCode();
   const bookingRecord = {

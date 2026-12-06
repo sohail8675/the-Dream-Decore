@@ -29,7 +29,9 @@ export function guestFactor(g: number) {
 }
 
 /** Transparent, rule-based estimate shared by the estimator, the booking wizard and the server. */
-export function estimateCost(input: EstimateInput): Estimate {
+export type PricingCatalog = { addons: typeof addons; coreServices: typeof coreServices; eventTypes: typeof eventTypes; levels: typeof levels };
+export function estimateCost(input: EstimateInput, pricing: PricingCatalog = { addons, coreServices, eventTypes, levels }): Estimate {
+  const { addons, coreServices, eventTypes, levels } = pricing;
   const et = eventTypes.find((e) => e.value === input.eventType) ?? eventTypes[eventTypes.length - 1];
   const lvl = levels.find((l) => l.value === input.level) ?? levels[0];
   const venueMult = input.venueType === "outdoor" ? 1.15 : input.venueType === "both" ? 1.3 : 1;

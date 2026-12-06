@@ -80,6 +80,19 @@ Every time you push an update, the site rebuilds and republishes automatically (
 - Everything else (pages, gallery, packages, budget estimator, booking wizard with estimate) works exactly the same.
 
 
+### Website content editor (owner only)
+
+Open **Admin → Edit website** to edit public content, image links, service
+information, prices and safe visual presets. Save a draft, preview, then
+publish—no code upload is needed for everyday content edits.
+
+**Activation required:** publish the latest `firestore.rules` in your Firebase
+console, replacing `ADMIN_EMAIL_HERE` with your same lowercase verified owner
+email. Existing bookings are not removed. Never use test-mode rules.
+
+See [the step-by-step editor guide](docs/WEBSITE-EDITOR.md) for image links,
+pricing behaviour, backups, permissions and deliberate safety boundaries.
+
 ### 🔥 Firebase accounts + live bookings dashboard (free, optional)
 
 This adds real visitor accounts and an admin dashboard on top of the static

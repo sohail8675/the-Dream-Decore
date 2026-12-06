@@ -1,4 +1,6 @@
 "use client";
+import { CmsText } from "@/lib/cms/context";
+import { useSiteContent } from "@/lib/cms/context";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
@@ -8,6 +10,11 @@ import { WhatsAppIcon } from "./icons";
 import { telHref, waHref } from "@/lib/site";
 
 export function FloatingActions() {
+  const { data: websiteContent } = useSiteContent();
+  const site = websiteContent.site;
+  const telHref = `tel:${site.phoneE164}`;
+  const waHref = (text = "Hi! I would like to plan an event.") => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+
   const [showTop, setShowTop] = useState(false);
   const [bubble, setBubble] = useState(false);
 
@@ -46,20 +53,18 @@ export function FloatingActions() {
             </button>
             <div className="flex items-center gap-3">
               <div className="h-14 w-14 shrink-0 overflow-hidden rounded-full bg-sun ring-2 ring-sun-300">
-                <Img src="/images/founders-sm.webp" alt="" className="h-full w-full object-cover object-top" />
+                <Img src="/images/home-team-cutout.webp" alt="" className="h-full w-full object-cover object-top" />
               </div>
               <div>
-                <p className="font-fun text-2xl leading-none text-ink">Hi!</p>
-                <p className="text-sm text-ink/70">Planning a celebration? We&apos;d love to help.</p>
+                <p className="font-fun text-2xl leading-none text-ink"><CmsText id="tdz2by9">{"Hi!"}</CmsText></p>
+                <p className="text-sm text-ink/70"><CmsText id="tziqczh">{"Planning a celebration? We'd love to help."}</CmsText></p>
               </div>
             </div>
             <div className="mt-3 grid gap-2">
               <a href={waHref()} target="_blank" rel="noopener noreferrer" onClick={dismiss} className="btn btn-wa btn-sm">
-                <WhatsAppIcon className="h-4 w-4" /> Chat on WhatsApp
-              </a>
+                <WhatsAppIcon className="h-4 w-4" /> <CmsText id="t7yadm">{"Chat on WhatsApp"}</CmsText></a>
               <Link href="/book" onClick={dismiss} className="btn btn-ghost btn-sm">
-                <CalendarCheck className="h-4 w-4" /> Check date & book
-              </Link>
+                <CalendarCheck className="h-4 w-4" /> <CmsText id="t1rcuf20">{"Check date & book"}</CmsText></Link>
             </div>
           </div>
         )}
@@ -85,21 +90,17 @@ export function FloatingActions() {
         >
           <WhatsAppIcon className="h-8 w-8" />
           <span className="pointer-events-none absolute right-full mr-3 whitespace-nowrap rounded-full bg-ink px-3 py-1.5 text-xs font-semibold text-white opacity-0 transition group-hover:opacity-100">
-            Chat with us
-          </span>
+            <CmsText id="t1c036wn">{"Chat with us"}</CmsText></span>
         </a>
       </div>
 
       <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-3 border-t border-maroon-900/30 bg-maroon-800 text-white shadow-[0_-8px_24px_-10px_rgba(0,0,0,0.4)] md:hidden">
         <a href={telHref} className="flex flex-col items-center gap-0.5 py-2.5 text-xs font-semibold">
-          <Phone className="h-5 w-5 text-sun-300" /> Call
-        </a>
+          <Phone className="h-5 w-5 text-sun-300" /> <CmsText id="tegkrm1">{"Call"}</CmsText></a>
         <a href={waHref()} target="_blank" rel="noopener noreferrer" className="flex flex-col items-center gap-0.5 bg-wa py-2.5 text-xs font-semibold">
-          <WhatsAppIcon className="h-5 w-5" /> WhatsApp
-        </a>
+          <WhatsAppIcon className="h-5 w-5" /> <CmsText id="t1d5zzif">{"WhatsApp"}</CmsText></a>
         <Link href="/book" className="flex flex-col items-center gap-0.5 py-2.5 text-xs font-semibold">
-          <CalendarCheck className="h-5 w-5 text-sun-300" /> Book Now
-        </Link>
+          <CalendarCheck className="h-5 w-5 text-sun-300" /> <CmsText id="t1658jm8">{"Book Now"}</CmsText></Link>
       </div>
     </>
   );

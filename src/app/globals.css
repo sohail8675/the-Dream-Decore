@@ -176,6 +176,15 @@
   background-size: 18px 18px;
 }
 .bg-sunburst {
-  background: radial-gradient(circle at 28% 45%, #ffe979 0%, #ffd21f 42%, #f7c709 100%);
+  background: radial-gradient(circle at 28% 45%, color-mix(in srgb, var(--color-sun) 55%, white) 0%, var(--color-sun) 42%, color-mix(in srgb, var(--color-sun) 94%, #000) 100%);
 }
 .text-shadow-soft { text-shadow: 0 2px 12px rgb(0 0 0 / 0.35); }
+
+/* Admin-selected, bounded presets: no arbitrary CSS or executable markup. */
+[data-managed-site] { background-color: var(--color-cream); overflow-wrap: anywhere; }
+[data-managed-site] .btn { max-width: 100%; white-space: normal; text-align: center; }
+[data-managed-site] [data-cms-card] { border-radius: var(--cms-radius); }
+[data-managed-site][data-card-style="soft"] [data-cms-card] { box-shadow: 0 18px 45px -24px #430f1355; }
+[data-managed-site][data-card-style="outlined"] [data-cms-card] { outline: 2px solid var(--color-maroon-700); outline-offset: -2px; box-shadow: none; }
+[data-managed-site][data-texture="dots"] [data-cms-card] { background-image: radial-gradient(#8882 1px, transparent 1px); background-size: 12px 12px; }
+[data-managed-site][data-texture="paper"] [data-cms-card] { background-image: repeating-linear-gradient(0deg, #8881 0px, #8881 1px, transparent 1px, transparent 4px); }

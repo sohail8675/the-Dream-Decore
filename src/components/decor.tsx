@@ -1,3 +1,6 @@
+"use client";
+import { CmsText } from "@/lib/cms/context";
+import { useSiteContent } from "@/lib/cms/context";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { CalendarCheck, Check, ChevronRight, Phone, Star } from "lucide-react";
@@ -84,7 +87,7 @@ export function CheckItem({ children, className = "" }: { children: ReactNode; c
   return (
     <li className={`flex items-start gap-2 ${className}`}>
       <Check className="mt-0.5 h-5 w-5 shrink-0 text-maroon-700" strokeWidth={3.5} />
-      <span>{children}</span>
+      <span><CmsText>{children}</CmsText></span>
     </li>
   );
 }
@@ -96,7 +99,7 @@ export function SectionPill({ children, className = "", align = "center" }: { ch
     <div className={`flex items-center gap-2 ${align === "center" ? "justify-center" : "justify-start"} ${className}`}>
       <Sparks />
       <span className="rounded-full bg-maroon-700 px-6 py-2 font-display text-base font-semibold uppercase tracking-[0.12em] text-white shadow-[0_4px_0_#430f13] sm:text-lg">
-        {children}
+        <CmsText>{children}</CmsText>
       </span>
       <Sparks flip />
     </div>
@@ -120,12 +123,12 @@ export function SectionHeading({
 }) {
   return (
     <div data-reveal className={`max-w-3xl ${align === "center" ? "mx-auto text-center" : ""}`}>
-      {pill && <SectionPill align={align}>{pill}</SectionPill>}
+      {pill && <SectionPill align={align}><CmsText>{pill}</CmsText></SectionPill>}
       <h2 className={`mt-5 font-display text-4xl font-bold uppercase leading-[1.05] sm:text-5xl ${light ? "text-white" : "text-ink"}`}>
-        {title}{" "}
-        {script && <span className={`font-script normal-case ${light ? "text-sun-300" : "text-maroon-700"}`}>{script}</span>}
+        <CmsText>{title}</CmsText>{" "}
+        {script && <span className={`font-script normal-case ${light ? "text-sun-300" : "text-maroon-700"}`}><CmsText>{script}</CmsText></span>}
       </h2>
-      {subtitle && <p className={`mt-4 text-lg leading-relaxed ${light ? "text-white/80" : "text-ink/70"}`}>{subtitle}</p>}
+      {subtitle && <p className={`mt-4 text-lg leading-relaxed ${light ? "text-white/80" : "text-ink/70"}`}><CmsText>{subtitle}</CmsText></p>}
     </div>
   );
 }
@@ -142,9 +145,8 @@ export function HiBadge({ className = "", size = "text-7xl", arrow = true }: { c
       </svg>
       <span className={`relative inline-block font-fun leading-none animate-wiggle ${size}`}>
         <span className="absolute inset-0 text-white" style={{ WebkitTextStroke: "0.24em #fff" }}>
-          Hi!
-        </span>
-        <span className="relative text-ink">Hi!</span>
+          <CmsText id="tdz2by9">{"Hi!"}</CmsText></span>
+        <span className="relative text-ink"><CmsText id="tdz2by9">{"Hi!"}</CmsText></span>
       </span>
       {arrow && (
         <svg viewBox="0 0 60 70" className="absolute -bottom-14 -left-5 hidden h-16 w-14 sm:block">
@@ -164,7 +166,7 @@ export function SplashBadge({ children, className = "" }: { children: ReactNode;
       <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full drop-shadow-[0_10px_18px_rgba(0,0,0,0.3)] animate-spin-slow" aria-hidden>
         <path fill="#FFD21F" d="M100 6 C 120 30, 150 8, 162 34 C 188 38, 184 72, 198 90 C 186 112, 199 136, 176 152 C 172 180, 140 172, 122 194 C 100 182, 76 199, 60 180 C 30 180, 28 150, 8 134 C 18 112, 1 90, 15 70 C 13 40, 44 40, 56 16 C 74 22, 84 0, 100 6 Z" />
       </svg>
-      <p className="relative -rotate-12 px-7 text-center font-script text-lg leading-tight text-maroon-800">{children}</p>
+      <p className="relative -rotate-12 px-7 text-center font-script text-lg leading-tight text-maroon-800"><CmsText>{children}</CmsText></p>
     </div>
   );
 }
@@ -185,6 +187,9 @@ export function Wave({ className = "text-cream", flip = false }: { className?: s
 }
 
 export function MottoBand({ className = "" }: { className?: string }) {
+  const { data: websiteContent } = useSiteContent();
+  const site = websiteContent.site;
+
   return (
     <div className={`relative mx-auto max-w-3xl ${className}`}>
       <BrushStroke className="absolute inset-0 h-full w-full" color="#FFD21F" />
@@ -192,7 +197,7 @@ export function MottoBand({ className = "" }: { className?: string }) {
         <HeartGlyph className="h-5 w-5 text-maroon-700" />
         {site.motto.map((m, i) => (
           <span key={m} className="flex items-center gap-3">
-            {m}
+            <CmsText>{m}</CmsText>
             {i < site.motto.length - 1 && <span className="h-1.5 w-1.5 rounded-full bg-maroon-700" />}
           </span>
         ))}
@@ -223,24 +228,24 @@ export function PageHero({
       <div className="container-x relative grid items-end gap-6 pt-10 lg:grid-cols-[1fr_auto] lg:pt-14">
         <div className="pb-16 lg:pb-24">
           <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-sm font-medium text-maroon-800/80">
-            <Link href="/" className="hover:text-maroon-700">Home</Link>
+            <Link href="/" className="hover:text-maroon-700"><CmsText id="tn0mxf2">{"Home"}</CmsText></Link>
             {crumbs.map((c) => (
               <span key={c.label} className="flex items-center gap-1">
                 <ChevronRight className="h-4 w-4" />
-                {c.href ? <Link href={c.href} className="hover:text-maroon-700">{c.label}</Link> : <span className="text-maroon-900">{c.label}</span>}
+                {c.href ? <Link href={c.href} className="hover:text-maroon-700"><CmsText>{c.label}</CmsText></Link> : <span className="text-maroon-900"><CmsText>{c.label}</CmsText></span>}
               </span>
             ))}
           </nav>
           <h1 className="mt-4 font-display text-5xl font-bold uppercase leading-[0.95] text-ink sm:text-6xl lg:text-7xl">
-            {title}
-            {script && <span className="mt-1 block font-script text-4xl normal-case text-maroon-700 sm:text-5xl">{script}</span>}
+            <CmsText>{title}</CmsText>
+            {script && <span className="mt-1 block font-script text-4xl normal-case text-maroon-700 sm:text-5xl"><CmsText>{script}</CmsText></span>}
           </h1>
-          {subtitle && <p className="mt-5 max-w-2xl text-lg text-ink/75">{subtitle}</p>}
-          {children}
+          {subtitle && <p className="mt-5 max-w-2xl text-lg text-ink/75"><CmsText>{subtitle}</CmsText></p>}
+          <CmsText>{children}</CmsText>
         </div>
         <div className="relative hidden self-end lg:block">
           <HiBadge className="absolute -left-14 top-6 z-10" size="text-5xl" arrow={false} />
-          <Img src="/images/founders-sm.webp" alt="The faces of The Dream Decors" className="relative h-[330px] w-auto" loading="eager" />
+          <Img src="/images/home-team-cutout.webp" alt="The faces of The Dream Decors" className="relative h-[330px] w-auto" loading="eager" />
         </div>
       </div>
       <Wave />
@@ -251,6 +256,10 @@ export function PageHero({
 /* ---------------- the card's bottom band ---------------- */
 
 export function CallBand() {
+  const { data: websiteContent } = useSiteContent();
+  const site = websiteContent.site;
+  const telHref = `tel:${site.phoneE164}`;
+
   return (
     <section className="relative overflow-hidden bg-maroon-700 text-white">
       <div className="bg-dots absolute inset-0 opacity-30" aria-hidden />
@@ -260,18 +269,18 @@ export function CallBand() {
             <WhatsAppIcon className="h-9 w-9 text-white" />
           </span>
           <span>
-            <span className="font-script text-3xl text-sun-300">Call Now</span>
-            <span className="block font-display text-4xl font-bold tracking-wide sm:text-5xl">{site.phoneDisplay}</span>
+            <span className="font-script text-3xl text-sun-300"><CmsText id="t1c92kyt">{"Call Now"}</CmsText></span>
+            <span className="block font-display text-4xl font-bold tracking-wide sm:text-5xl"><CmsText>{site.phoneDisplay}</CmsText></span>
           </span>
         </a>
         <span className="hidden h-24 w-px bg-white/30 md:block" />
         <ul className="font-display text-3xl font-bold leading-tight sm:text-4xl" data-reveal>
           {site.signatureEntries.map((e) => (
-            <li key={e}>{e}</li>
+            <li key={e}><CmsText>{e}</CmsText></li>
           ))}
         </ul>
         <div data-reveal="zoom" className="justify-self-center md:justify-self-end">
-          <SplashBadge>{site.custom}</SplashBadge>
+          <SplashBadge><CmsText>{site.custom}</CmsText></SplashBadge>
         </div>
       </div>
       <div className="relative pb-10">
@@ -290,29 +299,32 @@ export function CtaBanner({
   title?: string;
   subtitle?: string;
 }) {
+  const { data: websiteContent } = useSiteContent();
+  const site = websiteContent.site;
+  const telHref = `tel:${site.phoneE164}`;
+  const waHref = (text = "Hi! I would like to plan an event.") => `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(text)}`;
+
   return (
     <section className="relative overflow-hidden bg-sunburst">
       <Confetti />
       <div className="container-x relative grid items-end gap-6 pt-14 lg:grid-cols-[1fr_auto]">
         <div className="pb-14" data-reveal="left">
-          <p className="font-script text-3xl text-maroon-700">Let&apos;s celebrate!</p>
-          <h2 className="mt-2 max-w-2xl font-display text-4xl font-bold uppercase leading-[1.02] text-ink sm:text-6xl">{title}</h2>
-          <p className="mt-4 max-w-xl text-lg text-ink/75">{subtitle}</p>
+          <p className="font-script text-3xl text-maroon-700"><CmsText id="t1g3grhk">{"Let's celebrate!"}</CmsText></p>
+          <h2 className="mt-2 max-w-2xl font-display text-4xl font-bold uppercase leading-[1.02] text-ink sm:text-6xl"><CmsText>{title}</CmsText></h2>
+          <p className="mt-4 max-w-xl text-lg text-ink/75"><CmsText>{subtitle}</CmsText></p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/book" className="btn btn-maroon">
-              <CalendarCheck className="h-5 w-5" /> Book Your Event
-            </Link>
+              <CalendarCheck className="h-5 w-5" /> <CmsText id="t1toq3bn">{"Book Your Event"}</CmsText></Link>
             <a href={waHref()} target="_blank" rel="noopener noreferrer" className="btn btn-wa">
-              <WhatsAppIcon className="h-5 w-5" /> WhatsApp Us
-            </a>
+              <WhatsAppIcon className="h-5 w-5" /> <CmsText id="tersxy1">{"WhatsApp Us"}</CmsText></a>
             <a href={telHref} className="btn btn-ghost">
-              <Phone className="h-5 w-5" /> {site.phoneDisplay}
+              <Phone className="h-5 w-5" /> <CmsText>{site.phoneDisplay}</CmsText>
             </a>
           </div>
         </div>
         <div className="relative mx-auto w-64 sm:w-80" data-reveal="right">
           <HiBadge className="absolute -left-10 top-0 z-10" size="text-5xl" arrow={false} />
-          <Img src="/images/founders-sm.webp" alt="The Dream Decors team saying hi" className="relative w-full" />
+          <Img src="/images/home-team-cutout.webp" alt="The Dream Decors team saying hi" className="relative w-full" />
         </div>
       </div>
     </section>

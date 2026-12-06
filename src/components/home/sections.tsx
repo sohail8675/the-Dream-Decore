@@ -1,3 +1,6 @@
+"use client";
+import { CmsText } from "@/lib/cms/context";
+import { useSiteContent } from "@/lib/cms/context";
 import Link from "next/link";
 import { ArrowRight, Check, Plus } from "lucide-react";
 import { CallbackForm } from "@/components/forms";
@@ -17,13 +20,17 @@ import { delay } from "@/lib/ui";
 /* ---------------- ticker ---------------- */
 
 export function Ticker() {
+  const { data: websiteContent } = useSiteContent();
+  const coreServices = websiteContent.catalog.coreServices;
+  const site = websiteContent.site;
+
   const items = [...coreServices.map((s) => s.name), ...site.signatureEntries, site.custom];
   return (
     <div className="relative -mx-[5%] -rotate-1 overflow-hidden border-y-4 border-maroon-900 bg-maroon-700 py-3 text-white shadow-lg">
       <div className="flex w-max animate-marquee gap-8 whitespace-nowrap font-display text-lg font-semibold uppercase tracking-wider">
         {[...items, ...items].map((t, i) => (
           <span key={i} className="flex items-center gap-8">
-            {t}
+            <CmsText>{t}</CmsText>
             <span className="text-sun-300">✦</span>
           </span>
         ))}
@@ -34,98 +41,32 @@ export function Ticker() {
 
 /* ---------------- our services ---------------- */
 
-export function ServicesSection() {
-  return (
-    <section id="services" className="relative py-20 sm:py-24">
-      <div className="container-x">
-        <SectionHeading
-          pill="Our Services"
-          title="Everything you need to"
-          script="celebrate beautifully"
-          subtitle="The eight signature services from our card — each designed, delivered and decorated by our own team."
-        />
-
-        <div className="mx-auto mt-14 grid max-w-5xl grid-cols-2 gap-x-4 gap-y-10 rounded-[2.5rem] bg-white px-4 py-12 shadow-[0_30px_70px_-35px_rgba(94,22,27,0.45)] ring-1 ring-maroon-100 sm:grid-cols-4 sm:px-8">
-          {coreServices.map((s, i) => (
-            <Link key={s.slug} href={`/services/${s.slug}`} data-reveal="zoom" style={delay(i * 80)} className="group flex flex-col items-center text-center">
-              <ServiceBadge icon={s.icon} color={s.color} size="lg" className="transition duration-300 group-hover:-translate-y-2 group-hover:rotate-6" />
-              <span className="mt-4 font-display text-base font-bold uppercase leading-tight tracking-wide text-ink sm:text-lg">
-                {s.name.split(" ")[0]}
-                <br />
-                {s.name.split(" ").slice(1).join(" ")}
-              </span>
-              <span className="mt-1 text-xs font-semibold text-maroon-700 transition sm:opacity-0 sm:group-hover:opacity-100">From {inr(s.from)} →</span>
-            </Link>
-          ))}
-        </div>
-
-        <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {coreServices.map((s, i) => (
-            <article
-              key={s.slug}
-              data-reveal
-              style={delay((i % 4) * 100)}
-              className="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_18px_40px_-24px_rgba(94,22,27,0.5)] ring-1 ring-maroon-100 transition hover:-translate-y-1.5 hover:shadow-2xl"
-            >
-              <div className="relative aspect-[4/3] overflow-hidden">
-                <Img src={s.image} alt={s.name} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-                <span className="absolute bottom-3 left-3 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-maroon-800">From {inr(s.from)}</span>
-              </div>
-              <div className="relative flex flex-1 flex-col p-5 pt-7">
-                <ServiceBadge icon={s.icon} color={s.color} size="sm" className="absolute -top-6 right-5" />
-                <h3 className="font-display text-xl font-bold uppercase text-ink">{s.name}</h3>
-                <p className="mt-2 flex-1 text-sm leading-relaxed text-ink/70">{s.short}</p>
-                <Link href={`/services/${s.slug}`} className="mt-4 inline-flex items-center gap-1 text-sm font-bold text-maroon-700 transition-all hover:gap-2">
-                  Explore <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </article>
-          ))}
-        </div>
-        <div className="mt-12 text-center" data-reveal>
-          <Link href="/services" className="btn btn-maroon">
-            See all services & add-ons <ArrowRight className="h-5 w-5" />
-          </Link>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ---------------- photo strip (from the card) ---------------- */
 
-const strip = [
-  { label: "Wedding", src: "/images/wedding-stage.jpg", cat: "wedding" },
-  { label: "Birthday", src: px(14457430, 700), cat: "birthday" },
-  { label: "Party Plot", src: "/images/party-plot.jpg", cat: "party-plot" },
-  { label: "Entry", src: px(33508474, 700), cat: "entry" },
-  { label: "Indoor", src: "/images/balloon-heart.jpg", cat: "indoor" },
-  { label: "Outdoor", src: px(9703891, 700), cat: "outdoor" },
-];
-
 export function WorkStrip() {
+  const { data: websiteContent } = useSiteContent();
+  const strip = websiteContent.work;
   return (
-    <section className="relative overflow-hidden bg-sun py-16 sm:py-20">
+    <section className="relative overflow-hidden bg-sun py-20 sm:py-28">
       <Confetti count={7} />
       <div className="container-x relative">
         <div className="flex flex-col items-center justify-between gap-4 text-center sm:flex-row sm:text-left" data-reveal>
-          <h2 className="font-display text-4xl font-bold uppercase text-ink sm:text-5xl">
-            A peek at our <span className="font-script normal-case text-maroon-700">work</span>
+          <h2 className="font-display text-4xl font-bold uppercase text-ink sm:text-6xl">
+            <CmsText id="tywhq7m">{"A peek at our "}</CmsText><span className="font-script normal-case text-maroon-700"><CmsText id="tpexppc">{"work"}</CmsText></span>
           </h2>
           <Link href="/gallery" className="btn btn-maroon btn-sm">
-            View full gallery <ArrowRight className="h-4 w-4" />
+            <CmsText id="tuh6ie3">{"View full gallery "}</CmsText><ArrowRight className="h-4 w-4" />
           </Link>
         </div>
-        <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-10 min-[480px]:grid-cols-2 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-12">
           {strip.map((s, i) => (
             <Link key={s.label} href={`/gallery?cat=${s.cat}`} data-reveal style={delay(i * 80)} className="group flex flex-col items-center">
-              <div className="w-full rounded-xl bg-gradient-to-br from-[#f7d774] via-[#c9962b] to-[#f3d27a] p-[5px] shadow-xl transition duration-300 group-hover:-rotate-2 group-hover:scale-105">
-                <div className="aspect-[4/5] overflow-hidden rounded-lg">
+              <div className="w-full rounded-[2rem] bg-gradient-to-br from-[#f7d774] via-[#c9962b] to-[#f3d27a] p-[5px] shadow-xl transition duration-300 group-hover:-rotate-2 group-hover:scale-105">
+                <div className="aspect-[4/3] overflow-hidden rounded-[1.65rem]">
                   <Img src={s.src} alt={`${s.label} decoration by The Dream Decors`} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
                 </div>
               </div>
-              <span className="relative -mt-4 rounded-full bg-maroon-700 px-5 py-1 font-script text-lg text-white shadow-[0_3px_0_#430f13]">{s.label}</span>
+              <span className="relative -mt-4 rounded-full bg-maroon-700 px-7 py-2 font-script text-2xl text-white shadow-[0_3px_0_#430f13]"><CmsText>{s.label}</CmsText></span>
             </Link>
           ))}
         </div>
@@ -137,6 +78,10 @@ export function WorkStrip() {
 /* ---------------- grand entries ---------------- */
 
 export function GrandEntriesSection() {
+  const { data: websiteContent } = useSiteContent();
+  const grandEntries = websiteContent.content.grandEntries.map(g => ({ ...g, from: websiteContent.catalog.addons.find(a => a.id === g.id)?.price ?? g.from }));
+  const moreEntries = websiteContent.content.moreEntries;
+
   return (
     <section id="grand-entries" className="relative scroll-mt-24 overflow-hidden bg-maroon-900 py-24 text-white">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_15%_20%,rgba(255,210,31,0.18),transparent_45%),radial-gradient(circle_at_85%_75%,rgba(229,72,125,0.2),transparent_40%)]" aria-hidden />
@@ -150,27 +95,27 @@ export function GrandEntriesSection() {
         />
         <div className="mt-14 grid gap-6 lg:grid-cols-3">
           {grandEntries.map((g, i) => (
-            <article key={g.id} data-reveal style={delay(i * 120)} className="group flex flex-col overflow-hidden rounded-[2rem] bg-white/5 ring-1 ring-white/10 backdrop-blur">
+            <article data-cms-card key={g.id} data-reveal style={delay(i * 120)} className="group flex flex-col overflow-hidden rounded-[2rem] bg-white/5 ring-1 ring-white/10 backdrop-blur">
               <div className="relative h-72 overflow-hidden">
                 <Img src={g.image} alt={`${g.name} by The Dream Decors`} className="h-full w-full object-cover transition duration-700 group-hover:scale-110" />
                 <div className="absolute inset-0 bg-gradient-to-t from-maroon-900 via-maroon-900/25 to-transparent" />
-                <span className="absolute left-5 top-5 rounded-full bg-sun px-3 py-1 text-xs font-bold uppercase text-maroon-900">From {inr(g.from)}</span>
+                <span className="absolute left-5 top-5 rounded-full bg-sun px-3 py-1 text-xs font-bold uppercase text-maroon-900"><CmsText id="t6s9hn9">{"From "}</CmsText>{inr(g.from)}</span>
                 <div className="absolute bottom-4 left-5 right-5">
-                  <p className="font-script text-2xl text-sun-300">{g.tagline}</p>
-                  <h3 className="font-display text-4xl font-bold uppercase">{g.name}</h3>
+                  <p className="font-script text-2xl text-sun-300"><CmsText>{g.tagline}</CmsText></p>
+                  <h3 className="font-display text-4xl font-bold uppercase"><CmsText>{g.name}</CmsText></h3>
                 </div>
               </div>
               <div className="flex flex-1 flex-col p-6">
-                <p className="text-white/75">{g.desc}</p>
+                <p className="text-white/75"><CmsText>{g.desc}</CmsText></p>
                 <ul className="mt-4 flex-1 space-y-2 text-sm">
                   {g.features.map((f) => (
                     <li key={f} className="flex gap-2">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-sun-300" strokeWidth={3} /> {f}
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-sun-300" strokeWidth={3} /> <CmsText>{f}</CmsText>
                     </li>
                   ))}
                 </ul>
                 <Link href={`/book?addons=${g.id}`} className="btn btn-sun btn-sm mt-6 self-start">
-                  Add to my event <ArrowRight className="h-4 w-4" />
+                  <CmsText id="t1e3vb05">{"Add to my event "}</CmsText><ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
             </article>
@@ -179,7 +124,7 @@ export function GrandEntriesSection() {
         <div className="mt-12 flex flex-wrap justify-center gap-3" data-reveal>
           {moreEntries.map((m) => (
             <span key={m.name} className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm font-semibold ring-1 ring-white/15">
-              <Icon name={m.icon} className="h-4 w-4 text-sun-300" /> {m.name}
+              <Icon name={m.icon} className="h-4 w-4 text-sun-300" /> <CmsText>{m.name}</CmsText>
             </span>
           ))}
         </div>
@@ -191,6 +136,9 @@ export function GrandEntriesSection() {
 /* ---------------- stats ---------------- */
 
 export function StatsSection() {
+  const { data: websiteContent } = useSiteContent();
+  const stats = websiteContent.content.stats;
+
   return (
     <section className="relative bg-maroon-700 py-14 text-white">
       <div className="bg-dots absolute inset-0 opacity-25" aria-hidden />
@@ -200,7 +148,7 @@ export function StatsSection() {
             <p className="font-display text-5xl font-bold text-sun-300 sm:text-6xl">
               <CountUp value={s.value} suffix={s.suffix} />
             </p>
-            <p className="mt-2 text-sm font-semibold uppercase tracking-widest text-white/80">{s.label}</p>
+            <p className="mt-2 text-sm font-semibold uppercase tracking-widest text-white/80"><CmsText>{s.label}</CmsText></p>
           </div>
         ))}
       </div>
@@ -211,6 +159,9 @@ export function StatsSection() {
 /* ---------------- every type of event ---------------- */
 
 export function EventTypesSection() {
+  const { data: websiteContent } = useSiteContent();
+  const eventCategories = websiteContent.content.eventCategories;
+
   return (
     <section className="py-24">
       <div className="container-x">
@@ -237,10 +188,10 @@ export function EventTypesSection() {
                 <Icon name={c.icon} className="h-5 w-5" />
               </span>
               <div className="absolute inset-x-0 bottom-0 p-4 text-white">
-                <h3 className="font-display text-lg font-bold uppercase leading-tight">{c.name}</h3>
-                <p className="mt-1 max-h-0 overflow-hidden text-xs text-white/80 transition-all duration-500 group-hover:max-h-20">{c.desc}</p>
+                <h3 className="font-display text-lg font-bold uppercase leading-tight"><CmsText>{c.name}</CmsText></h3>
+                <p className="mt-1 max-h-0 overflow-hidden text-xs text-white/80 transition-all duration-500 group-hover:max-h-20"><CmsText>{c.desc}</CmsText></p>
                 <span className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-sun-300">
-                  Plan this <ArrowRight className="h-3.5 w-3.5" />
+                  <CmsText id="t1ffb0hq">{"Plan this "}</CmsText><ArrowRight className="h-3.5 w-3.5" />
                 </span>
               </div>
             </Link>
@@ -254,6 +205,9 @@ export function EventTypesSection() {
 /* ---------------- why choose us ---------------- */
 
 export function WhyUsSection() {
+  const { data: websiteContent } = useSiteContent();
+  const whyUs = websiteContent.content.whyUs;
+
   return (
     <section className="relative overflow-hidden bg-white py-24">
       <div className="container-x grid items-center gap-16 lg:grid-cols-2">
@@ -265,7 +219,7 @@ export function WhyUsSection() {
           </div>
           <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-2xl bg-sun px-6 py-3 text-center shadow-xl ring-4 ring-white">
             <p className="font-display text-3xl font-bold text-maroon-800">100%</p>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-maroon-800">On-time setups</p>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-maroon-800"><CmsText id="t1blpm44">{"On-time setups"}</CmsText></p>
           </div>
         </div>
         <div>
@@ -283,8 +237,8 @@ export function WhyUsSection() {
                   <Icon name={w.icon} className="h-6 w-6" />
                 </span>
                 <div>
-                  <h3 className="font-semibold text-ink">{w.title}</h3>
-                  <p className="mt-1 text-sm text-ink/65">{w.desc}</p>
+                  <h3 className="font-semibold text-ink"><CmsText>{w.title}</CmsText></h3>
+                  <p className="mt-1 text-sm text-ink/65"><CmsText>{w.desc}</CmsText></p>
                 </div>
               </div>
             ))}
@@ -297,14 +251,17 @@ export function WhyUsSection() {
 
 /* ---------------- portfolio preview ---------------- */
 
-export function PortfolioPreview({ events }: { events: EventCardData[] }) {
+export function PortfolioPreview({ events: initialEvents }: { events: EventCardData[] }) {
+  const { data } = useSiteContent();
+  const events = data.content.seedEvents.filter(e => e.featured);
+  void initialEvents;
   return (
     <section className="py-24">
       <div className="container-x">
         <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading align="left" pill="Events We've Organised" title="Real celebrations," script="real memories" subtitle="A few of the weddings, birthdays, entries and celebrations we've decorated recently." />
           <Link href="/events" className="btn btn-maroon shrink-0" data-reveal>
-            View all events <ArrowRight className="h-5 w-5" />
+            <CmsText id="tx0ua6g">{"View all events "}</CmsText><ArrowRight className="h-5 w-5" />
           </Link>
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
@@ -320,6 +277,9 @@ export function PortfolioPreview({ events }: { events: EventCardData[] }) {
 /* ---------------- process ---------------- */
 
 export function ProcessSection() {
+  const { data: websiteContent } = useSiteContent();
+  const processSteps = websiteContent.content.processSteps;
+
   return (
     <section className="relative bg-white py-24">
       <div className="container-x">
@@ -329,8 +289,8 @@ export function ProcessSection() {
           {processSteps.map((p, i) => (
             <li key={p.title} data-reveal style={delay(i * 120)} className="relative flex flex-col items-center text-center">
               <span className="relative z-10 grid h-16 w-16 place-items-center rounded-full bg-sun font-display text-2xl font-bold text-maroon-800 shadow-lg ring-8 ring-white">{i + 1}</span>
-              <h3 className="mt-5 font-display text-xl font-bold uppercase text-ink">{p.title}</h3>
-              <p className="mt-2 max-w-[220px] text-sm text-ink/65">{p.desc}</p>
+              <h3 className="mt-5 font-display text-xl font-bold uppercase text-ink"><CmsText>{p.title}</CmsText></h3>
+              <p className="mt-2 max-w-[220px] text-sm text-ink/65"><CmsText>{p.desc}</CmsText></p>
             </li>
           ))}
         </ol>
@@ -342,11 +302,10 @@ export function ProcessSection() {
 /* ---------------- packages preview ---------------- */
 
 export function PackagesPreview() {
-  const picks = [
-    { group: packageGroups[0], pkg: packageGroups[0].packages[1] },
-    { group: packageGroups[2], pkg: packageGroups[2].packages[1] },
-    { group: packageGroups[1], pkg: packageGroups[1].packages[1] },
-  ];
+  const { data: websiteContent } = useSiteContent();
+  const packageGroups = websiteContent.content.packageGroups;
+
+  const picks = [...packageGroups].sort((a,b) => ["birthday", "entries", "wedding", "special"].indexOf(a.id) - ["birthday", "entries", "wedding", "special"].indexOf(b.id)).filter(g => g.packages.length).slice(0, 3).map(group => ({ group, pkg: group.packages[1] ?? group.packages[0] }));
   return (
     <section className="relative overflow-hidden bg-cream py-24">
       <div className="bg-dots absolute inset-0 opacity-60" aria-hidden />
@@ -359,11 +318,9 @@ export function PackagesPreview() {
         </div>
         <div className="mt-12 flex flex-wrap justify-center gap-3" data-reveal>
           <Link href="/packages" className="btn btn-maroon">
-            Compare all packages
-          </Link>
+            <CmsText id="tl8cgwo">{"Compare all packages"}</CmsText></Link>
           <Link href="/packages#estimator" className="btn btn-ghost">
-            Try the budget estimator
-          </Link>
+            <CmsText id="tuny6js">{"Try the budget estimator"}</CmsText></Link>
         </div>
       </div>
     </section>
@@ -373,6 +330,9 @@ export function PackagesPreview() {
 /* ---------------- themes ---------------- */
 
 export function ThemesStrip() {
+  const { data: websiteContent } = useSiteContent();
+  const themes = websiteContent.catalog.themes;
+
   return (
     <section className="py-24">
       <div className="container-x">
@@ -392,9 +352,9 @@ export function ThemesStrip() {
             </div>
             <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-              <p className="text-xs font-semibold uppercase tracking-widest text-sun-300">{t.best}</p>
-              <h3 className="mt-1 font-display text-2xl font-bold uppercase">{t.name}</h3>
-              <p className="text-sm text-white/75">{t.tone}</p>
+              <p className="text-xs font-semibold uppercase tracking-widest text-sun-300"><CmsText>{t.best}</CmsText></p>
+              <h3 className="mt-1 font-display text-2xl font-bold uppercase"><CmsText>{t.name}</CmsText></h3>
+              <p className="text-sm text-white/75"><CmsText>{t.tone}</CmsText></p>
             </div>
           </Link>
         ))}
@@ -405,7 +365,12 @@ export function ThemesStrip() {
 
 /* ---------------- testimonials ---------------- */
 
-export function TestimonialsSection({ reviews, average, total }: { reviews: SlideReview[]; average: number; total: number }) {
+export function TestimonialsSection({ reviews: originalReviews, average: originalAverage, total: originalTotal }: { reviews: SlideReview[]; average: number; total: number }) {
+  const { data } = useSiteContent();
+  const reviews = data.content.seedReviews.filter(r => r.approved).map((r,i) => ({ ...r, id: i+1 }));
+  const total = reviews.length;
+  const average = total ? reviews.reduce((sum,r) => sum+r.rating,0)/total : 0;
+  void originalReviews; void originalAverage; void originalTotal;
   return (
     <section className="relative overflow-hidden bg-sunburst py-24">
       <Confetti count={8} />
@@ -416,11 +381,9 @@ export function TestimonialsSection({ reviews, average, total }: { reviews: Slid
         </div>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <Link href="/reviews" className="btn btn-maroon">
-            Read all reviews
-          </Link>
+            <CmsText id="t1elrx7j">{"Read all reviews"}</CmsText></Link>
           <Link href="/reviews#write" className="btn btn-ghost">
-            Write a review
-          </Link>
+            <CmsText id="t1vv1l6x">{"Write a review"}</CmsText></Link>
         </div>
       </div>
     </section>
@@ -432,6 +395,9 @@ export function TestimonialsSection({ reviews, average, total }: { reviews: Slid
 const insta = [px(14457430, 500), "/images/fog-entry.jpg", px(33508474, 500), "/images/jungle-birthday.jpg", px(30722358, 500), "/images/party-plot.jpg"];
 
 export function InstagramSection() {
+  const { data: websiteContent } = useSiteContent();
+  const site = websiteContent.site;
+
   return (
     <section className="py-24">
       <div className="container-x grid items-center gap-10 lg:grid-cols-[360px_1fr]">
@@ -441,12 +407,11 @@ export function InstagramSection() {
             <Img src="/images/instagram-qr.svg" alt="Scan to open Instagram: dream_decors_kadapa" className="w-full" />
           </div>
           <p className="mt-5 flex items-center justify-center gap-2 font-display text-xl font-bold uppercase tracking-wide text-ink">
-            <InstagramIcon className="h-5 w-5 text-fuchsia-600" /> {site.instagramHandle}
+            <InstagramIcon className="h-5 w-5 text-fuchsia-600" /> <CmsText>{site.instagramHandle}</CmsText>
           </p>
-          <p className="mt-2 text-sm text-ink/65">Scan the QR from our card to follow our latest setups, reels & offers.</p>
+          <p className="mt-2 text-sm text-ink/65"><CmsText id="tsjsr9j">{"Scan the QR from our card to follow our latest setups, reels & offers."}</CmsText></p>
           <a href={site.instagramUrl} target="_blank" rel="noopener noreferrer" className="btn btn-maroon mt-6">
-            Follow on Instagram
-          </a>
+            <CmsText id="tslxud1">{"Follow on Instagram"}</CmsText></a>
         </div>
         <div className="grid grid-cols-3 gap-3 sm:gap-4">
           {insta.map((src, i) => (
@@ -471,12 +436,12 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
       {items.map((f) => (
         <details key={f.q} className="group rounded-2xl bg-white p-5 shadow-sm ring-1 ring-maroon-100 open:ring-2 open:ring-maroon-300">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold text-ink [&::-webkit-details-marker]:hidden">
-            {f.q}
+            <CmsText>{f.q}</CmsText>
             <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-sun text-maroon-800 transition group-open:rotate-45">
               <Plus className="h-4 w-4" />
             </span>
           </summary>
-          <p className="mt-3 text-sm leading-relaxed text-ink/70">{f.a}</p>
+          <p className="mt-3 text-sm leading-relaxed text-ink/70"><CmsText>{f.a}</CmsText></p>
         </details>
       ))}
     </div>
@@ -484,6 +449,9 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
 }
 
 export function FaqSection() {
+  const { data: websiteContent } = useSiteContent();
+  const faqs = websiteContent.content.faqs;
+
   return (
     <section className="bg-white py-24">
       <div className="container-x grid gap-12 lg:grid-cols-[1fr_380px]">
@@ -494,9 +462,9 @@ export function FaqSection() {
           </div>
         </div>
         <aside className="h-fit rounded-[2rem] bg-maroon-700 p-7 text-white lg:sticky lg:top-28" data-reveal="right">
-          <p className="font-script text-3xl text-sun-300">Still unsure?</p>
-          <h3 className="mt-1 font-display text-2xl font-bold uppercase">Get a free callback</h3>
-          <p className="mb-5 mt-2 text-sm text-white/75">Leave your number — we&apos;ll call you to discuss ideas, dates and budget. No obligation.</p>
+          <p className="font-script text-3xl text-sun-300"><CmsText id="t1eywww2">{"Still unsure?"}</CmsText></p>
+          <h3 className="mt-1 font-display text-2xl font-bold uppercase"><CmsText id="t19p4535">{"Get a free callback"}</CmsText></h3>
+          <p className="mb-5 mt-2 text-sm text-white/75"><CmsText id="tbi75e5">{"Leave your number — we'll call you to discuss ideas, dates and budget. No obligation."}</CmsText></p>
           <CallbackForm compact />
         </aside>
       </div>
