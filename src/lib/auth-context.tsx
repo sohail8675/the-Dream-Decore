@@ -6,7 +6,7 @@
  * - Visitors sign in with Google (one click) or email/password.
  * - A profile document is kept in Firestore `users/{uid}` with a role:
  *   "visitor" by default, "admin" for the owner (matched by the
- *   NEXT_PUBLIC_ADMIN_EMAILS list, or by setting role=admin in the console).
+ *   NEXT_PUBLIC_ADMIN_EMAILS list, with a verified email).
  * - When Firebase is not configured yet, `enabled` is false and the whole
  *   site keeps working in WhatsApp-only mode.
  */
@@ -22,7 +22,7 @@ import {
   updateProfile,
   type User,
 } from "firebase/auth";
-import { doc, getDoc, onSnapshot, serverTimestamp, setDoc } from "firebase/firestore";
+import { doc, getDoc, serverTimestamp, setDoc } from "firebase/firestore";
 import { adminEmails, firebaseEnabled, getFirebaseAuth, getFirebaseDb } from "./firebase";
 
 export type AuthContextValue = {
@@ -76,7 +76,6 @@ export { friendlyAuthError };
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(firebaseEnabled);
-  const [role, setRole] = useState<string | null>(null);
 
   useEffect(() => {
     const auth = getFirebaseAuth();
@@ -84,27 +83,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const t = window.setTimeout(() => setLoading(false), 0);
       return () => window.clearTimeout(t);
     }
-    let unsubRole: (() => void) | undefined;
     const unsub = onAuthStateChanged(auth, (u) => {
       setUser(u);
       setLoading(false);
-      unsubRole?.();
-      unsubRole = undefined;
-      setRole(null);
-      if (u) {
-        const db = getFirebaseDb();
-        if (db) {
-          unsubRole = onSnapshot(
-            doc(db, "users", u.uid),
-            (snap) => setRole((snap.data()?.role as string) ?? null),
-            () => setRole(null),
-          );
-        }
-      }
     });
     return () => {
       unsub();
-      unsubRole?.();
     };
   }, []);
 
@@ -112,12 +96,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const db = getFirebaseDb();
     if (!db) return;
     const email = (u.email ?? "").toLowerCase();
-    const isAdminEmail = adminEmails.includes(email);
+    const isAdminEmail = u.emailVerified && adminEmails.includes(email);
     try {
       const ref = doc(db, "users", u.uid);
       const snap = await getDoc(ref);
       if (snap.exists()) {
-        // Never overwrite an existing role (protects a manually-set admin).
+        // Preserve existing profile metadata; authorization uses verified email.
         await setDoc(ref, { email, displayName: name || u.displayName || "", updatedAt: serverTimestamp() }, { merge: true });
       } else {
         await setDoc(ref, {
@@ -172,8 +156,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (auth) await signOut(auth);
   }, []);
 
-  const emailIsAdmin = Boolean(user?.email && adminEmails.includes(user.email.toLowerCase()));
-  const isAdmin = emailIsAdmin || role === "admin";
+  const isAdmin = Boolean(user?.emailVerified && user.email && adminEmails.includes(user.email.toLowerCase()));
 
   return (
     <AuthContext.Provider value={{ user, loading, enabled: firebaseEnabled, isAdmin, signInGoogle, signInEmail, signUpEmail, signOutUser }}>

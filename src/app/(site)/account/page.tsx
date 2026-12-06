@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { collection, onSnapshot, orderBy, query, where, type Timestamp } from "firebase/firestore";
+import { collection, onSnapshot, query, where, type Timestamp } from "firebase/firestore";
 import { CalendarCheck, CalendarDays, Loader2, LogIn, LogOut, MapPin, Users } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { getFirebaseDb } from "@/lib/firebase";
@@ -129,7 +129,7 @@ function AccountInner() {
   useEffect(() => {
     const db = getFirebaseDb();
     if (!enabled || !user || !db) return;
-    const q = query(collection(db, "bookings"), where("userId", "==", user.uid), orderBy("createdAt", "desc"));
+    const q = query(collection(db, "bookings"), where("userId", "==", user.uid));
     const unsub = onSnapshot(
       q,
       (snap) =>
@@ -137,7 +137,7 @@ function AccountInner() {
           snap.docs.map((d) => {
             const data = d.data() as Omit<BookingDoc, "id">;
             return { ...data, id: d.id };
-          }),
+          }).sort((a, b) => (b.createdAt?.toMillis() ?? 0) - (a.createdAt?.toMillis() ?? 0)),
         ),
       () => setError("Couldn't load your bookings right now. Please try again in a moment."),
     );
@@ -185,6 +185,7 @@ function AccountInner() {
             Logged in as <b className="text-ink">{user.displayName || user.email}</b>
           </p>
           <h2 className="font-display text-3xl font-bold uppercase text-ink">My Bookings</h2>
+          <p className="mt-1 break-all text-xs text-ink/50">Your account ID: {user.uid}</p>
         </div>
         <div className="flex gap-2">
           <Link href="/book" className="btn btn-maroon btn-sm">

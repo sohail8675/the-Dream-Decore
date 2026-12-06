@@ -13,7 +13,7 @@
  * actions, so the form components barely had to change.
  */
 
-import { addons, budgets, coreServices, eventTypes, levels, MAX_EVENTS_PER_DAY, referralSources, timeSlots, venueTypes } from "./catalog";
+import { addons, budgets, coreServices, eventTypes, levels, referralSources, timeSlots, venueTypes } from "./catalog";
 import { estimateCost } from "./pricing";
 import { firebaseEnabled, getFirebaseDb } from "./firebase";
 import { addDoc, collection, getDocs, limit, query, serverTimestamp, where } from "firebase/firestore";
@@ -93,28 +93,14 @@ const localBookings = () => readList<StoredBooking>(K_BOOKINGS);
 
 /* ---------------- availability ---------------- */
 
-export type Availability = { date: string; booked: number; left: number; status: "available" | "limited" | "full" };
+export type Availability = { date: string; booked: number; left: number; status: "unconfirmed" };
 
-export async function checkAvailability(date: string, userId?: string): Promise<ActionResult<Availability>> {
+export async function checkAvailability(date: string): Promise<ActionResult<Availability>> {
   if (!isDate(date)) return { ok: false, error: "Please pick a valid date." };
   if (date < todayIST()) return { ok: false, error: "That date has passed — please choose an upcoming date." };
-  let booked = localBookings().filter((b) => b.eventDate === date && ["pending", "confirmed", "in_progress"].includes(b.status)).length;
-  // When signed in, count this customer's bookings for the date from Firestore
-  // (database rules only allow reading your own bookings — that's fine, this
-  // indicator is guidance; the admin dashboard is the final authority).
-  const db = getFirebaseDb();
-  if (firebaseEnabled && db && userId) {
-    try {
-      const snap = await getDocs(
-        query(collection(db, "bookings"), where("userId", "==", userId), where("eventDate", "==", date)),
-      );
-      booked = snap.docs.filter((d) => ["pending", "confirmed", "in_progress"].includes(String(d.data().status))).length;
-    } catch {
-      /* keep the local count */
-    }
-  }
-  const left = Math.max(0, MAX_EVENTS_PER_DAY - booked);
-  return { ok: true, date, booked, left, status: left === 0 ? "full" : left === 1 ? "limited" : "available" };
+  // Private customer bookings cannot establish business-wide capacity.
+  // Do not expose bookings or promise slots based on one device/account.
+  return { ok: true, date, booked: 0, left: 0, status: "unconfirmed" };
 }
 
 /* ---------------- bookings ---------------- */
@@ -188,7 +174,8 @@ export async function createBooking(input: BookingInput): Promise<ActionResult<{
   };
 
   const db = getFirebaseDb();
-  if (firebaseEnabled && db) {
+  if (firebaseEnabled) {
+    if (!db) return { ok: false, error: "Online booking is temporarily unavailable. Please book on WhatsApp instead." };
     if (!input.userId) {
       return { ok: false, error: "Please login with your free account first (takes 10 seconds with Google) — then your booking is saved to your account instantly. In a hurry? Use the WhatsApp button instead." };
     }
@@ -203,9 +190,8 @@ export async function createBooking(input: BookingInput): Promise<ActionResult<{
         updatedAt: serverTimestamp(),
       });
     } catch (err) {
-      // Never lose a customer because of a config hiccup: keep the local copy
-      // (WhatsApp hand-off still carries the details) and log loudly.
-      console.error("[createBooking] Firestore save failed, saved locally only:", err);
+      console.error("[createBooking] Firestore save failed:", err);
+      return { ok: false, error: "Your booking was NOT saved. Please try again or send your request on WhatsApp instead." };
     }
   }
 
@@ -260,6 +246,7 @@ export async function trackBooking(code: string, phone: string, userId?: string)
   if (!p) return { ok: false, error: "Enter the 10-digit mobile number used for booking." };
   const digitsFs = (s: unknown) => String(s ?? "").replace(/\D/g, "").slice(-10);
   const db = getFirebaseDb();
+  if (firebaseEnabled && (!db || !userId)) return { ok: false, error: "Please login and open My Bookings to see your current booking status." };
   if (firebaseEnabled && db && userId) {
     try {
       const snap = await getDocs(query(collection(db, "bookings"), where("userId", "==", userId), where("bookingCode", "==", c), limit(1)));
@@ -288,8 +275,9 @@ export async function trackBooking(code: string, phone: string, userId?: string)
         };
       }
     } catch {
-      /* fall through to the on-device copy */
+      return { ok: false, error: "Could not load your current booking status. Please try again or contact us on WhatsApp." };
     }
+    return { ok: false, error: "No matching booking in your account. Please check the booking ID and phone number." };
   }
   const digits = (s: string) => s.replace(/\D/g, "").slice(-10);
   const b = localBookings().find((x) => x.code === c && digits(x.phone) === digits(p));

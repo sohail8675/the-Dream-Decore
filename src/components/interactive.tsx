@@ -4,7 +4,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { CalendarCheck, Check, ChevronLeft, ChevronRight, Copy, Loader2, Quote, Search } from "lucide-react";
 import { checkAvailability } from "@/lib/static-actions";
-import { useAuth } from "@/lib/auth-context";
 import { Stars } from "./decor";
 import { eventTypes } from "@/lib/catalog";
 
@@ -137,10 +136,9 @@ export function useTodayIST() {
 
 /* ---------------- availability checker ---------------- */
 
-type AvailState = { ok: true; status: "available" | "limited" | "full"; left: number; date: string } | { ok: false; error: string } | null;
+type AvailState = { ok: true; status: "unconfirmed"; left: number; date: string } | { ok: false; error: string } | null;
 
 export function AvailabilityChecker() {
-  const { user } = useAuth();
   const [type, setType] = useState("birthday");
   const [date, setDate] = useState("");
   const min = useTodayIST();
@@ -150,7 +148,7 @@ export function AvailabilityChecker() {
   const onCheck = () => {
     if (!date) return;
     start(async () => {
-      const r = await checkAvailability(date, user?.uid);
+      const r = await checkAvailability(date);
       setRes(r.ok ? { ok: true, status: r.status, left: r.left, date: r.date } : { ok: false, error: r.error });
     });
   };
@@ -182,19 +180,13 @@ export function AvailabilityChecker() {
         <div className="mt-4 animate-pop">
           {res.ok ? (
             <div
-              className={`flex flex-col gap-3 rounded-2xl p-4 sm:flex-row sm:items-center sm:justify-between ${
-                res.status === "full" ? "bg-red-50 text-red-800" : res.status === "limited" ? "bg-amber-50 text-amber-900" : "bg-green-50 text-green-800"
-              }`}
+              className="flex flex-col gap-3 rounded-2xl bg-amber-50 p-4 text-amber-900 sm:flex-row sm:items-center sm:justify-between"
             >
               <p className="flex items-center gap-2 font-semibold">
                 <Check className="h-5 w-5" />
-                {res.status === "full"
-                  ? `${pretty(res.date)} is fully booked — try a nearby date or call us.`
-                  : res.status === "limited"
-                    ? `Hurry! Only 1 slot left on ${pretty(res.date)}.`
-                    : `Great news! ${pretty(res.date)} is available (${res.left} slots open).`}
+                {`Request ${pretty(res.date)} — our team will confirm availability.`}
               </p>
-              {res.status !== "full" && (
+              {(
                 <Link href={`/book?type=${type}&date=${res.date}`} className="btn btn-maroon btn-sm">
                   <CalendarCheck className="h-4 w-4" /> Book this date
                 </Link>
