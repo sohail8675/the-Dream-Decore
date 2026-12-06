@@ -12,6 +12,7 @@ import "@fontsource/kaushan-script/400.css";
 import "@fontsource/luckiest-guy/400.css";
 import "./globals.css";
 import { RevealObserver } from "@/components/RevealObserver";
+import { AuthProvider } from "@/lib/auth-context";
 import { coreServices } from "@/lib/catalog";
 import { site } from "@/lib/site";
 
@@ -78,7 +79,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body className="min-h-screen bg-cream font-sans text-ink antialiased">
-        {children}
+        <AuthProvider>{children}</AuthProvider>
         <RevealObserver />
       </body>
     </html>

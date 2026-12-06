@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { CalendarCheck, ChevronDown, Clock, MapPin, Menu, Phone, Search, X } from "lucide-react";
 import { Logo } from "./Logo";
+import { HeaderAuth, MobileAuthLinks } from "./HeaderAuth";
 import { InstagramIcon, ServiceBadge, WhatsAppIcon } from "./icons";
 import { coreServices } from "@/lib/catalog";
 import { navLinks, site, telHref, waHref } from "@/lib/site";
@@ -124,6 +125,7 @@ export function Header() {
             <Link href="/track" aria-label="Track booking" className="hidden h-11 w-11 place-items-center rounded-full bg-white/80 text-maroon-700 shadow-sm transition hover:scale-105 sm:grid xl:hidden">
               <Search className="h-5 w-5" />
             </Link>
+            <HeaderAuth />
             <Link href="/book" className="btn btn-maroon btn-sm hidden sm:inline-flex">
               <CalendarCheck className="h-4 w-4" /> Book Now
             </Link>
@@ -192,6 +194,7 @@ export function Header() {
             <Link href="/track" onClick={close} className={`block rounded-xl px-3 py-3 text-lg font-semibold ${isActive("/track") ? "bg-white/10 text-sun-300" : ""}`}>
               Track Booking
             </Link>
+            <MobileAuthLinks onNavigate={close} />
           </nav>
           <div className="space-y-3 border-t border-white/10 p-4">
             <Link href="/book" onClick={close} className="btn btn-sun w-full">

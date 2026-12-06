@@ -80,6 +80,50 @@ Every time you push an update, the site rebuilds and republishes automatically (
 - Everything else (pages, gallery, packages, budget estimator, booking wizard with estimate) works exactly the same.
 
 
+### 🔥 Firebase accounts + live bookings dashboard (free, optional)
+
+This adds real visitor accounts and an admin dashboard on top of the static
+GitHub Pages site — no server needed. Visitors login (Google or email),
+bookings are saved to Firebase, and new bookings appear **instantly** on the
+`/admin` dashboard (realtime). Until Firebase is connected, the site simply
+runs in WhatsApp-only mode — nothing breaks.
+
+**One-time setup (~10 minutes, free Spark plan, no card):**
+
+1. Go to <https://console.firebase.google.com> → **Create a project** →
+   name it e.g. `dream-decors` → Continue → **turn Google Analytics OFF** →
+   Create project.
+2. Left menu → **Build → Authentication → Get started** →
+   enable **Google** (Save) and **Email/Password** (Save).
+3. Left menu → **Build → Firestore Database → Create database** →
+   location **asia-south1 (Mumbai)** → **Start in production mode**.
+4. ⚙️ Project settings (gear icon) → **General** → under "Your apps" click
+   **`</>`** (Web) → register app name `website` → copy the
+   `firebaseConfig` values (`apiKey`, `authDomain`, `projectId`,
+   `storageBucket`, `messagingSenderId`, `appId`).
+5. **Firestore Database → Rules tab** → delete everything → paste the full
+   contents of [`firestore.rules`](firestore.rules) from this repo →
+   replace `ADMIN_EMAIL_HERE` with **your login email** → **Publish**.
+   (These rules are the locks: visitors only see their own bookings; only
+   your admin email sees all bookings and can change statuses.)
+6. On GitHub: repo **Settings → Secrets and variables → Actions → Variables**
+   tab → add these 7 variables with the values from step 4:
+   `NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`,
+   `NEXT_PUBLIC_FIREBASE_PROJECT_ID`, `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`,
+   `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`, `NEXT_PUBLIC_FIREBASE_APP_ID`,
+   and `NEXT_PUBLIC_ADMIN_EMAILS` (your admin email).
+7. GitHub **Actions** tab → **Deploy to GitHub Pages → Run workflow**
+   (or push any small change). Wait ~2 minutes.
+8. Test: open your site → **Login** with Google → make a test booking →
+   login with your admin email → open **`/admin`** — the booking appears
+   there live. Change its status → the customer sees it in **My Bookings**.
+
+How it works: visitors need a free account to book online (they can still
+WhatsApp without an account). Bookings are stored in the Firestore
+`bookings` collection with the customer's user ID; the dashboard listens in
+realtime, so new bookings pop in with no refresh. The free Spark plan
+(~50k reads/day, ~20k writes/day) is far more than a small business needs.
+
 ### 👀 Just want to SEE it on your own computer? (optional — no database needed)
 
 The website opens fine **without any database setup** — it shows built-in sample
