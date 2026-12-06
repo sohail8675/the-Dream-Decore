@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { CalendarCheck, Check, ChevronLeft, ChevronRight, Copy, Loader2, Quote, Search } from "lucide-react";
 import { checkAvailability } from "@/lib/static-actions";
+import { useAuth } from "@/lib/auth-context";
 import { Stars } from "./decor";
 import { eventTypes } from "@/lib/catalog";
 
@@ -139,6 +140,7 @@ export function useTodayIST() {
 type AvailState = { ok: true; status: "available" | "limited" | "full"; left: number; date: string } | { ok: false; error: string } | null;
 
 export function AvailabilityChecker() {
+  const { user } = useAuth();
   const [type, setType] = useState("birthday");
   const [date, setDate] = useState("");
   const min = useTodayIST();
@@ -148,7 +150,7 @@ export function AvailabilityChecker() {
   const onCheck = () => {
     if (!date) return;
     start(async () => {
-      const r = await checkAvailability(date);
+      const r = await checkAvailability(date, user?.uid);
       setRes(r.ok ? { ok: true, status: r.status, left: r.left, date: r.date } : { ok: false, error: r.error });
     });
   };

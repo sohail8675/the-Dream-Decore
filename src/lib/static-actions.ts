@@ -15,6 +15,8 @@
 
 import { addons, budgets, coreServices, eventTypes, levels, MAX_EVENTS_PER_DAY, referralSources, timeSlots, venueTypes } from "./catalog";
 import { estimateCost } from "./pricing";
+import { firebaseEnabled, getFirebaseDb } from "./firebase";
+import { addDoc, collection, getDocs, limit, query, serverTimestamp, where } from "firebase/firestore";
 
 export type ActionResult<T = unknown> = ({ ok: true } & T) | { ok: false; error: string; fields?: Record<string, string> };
 
@@ -93,10 +95,24 @@ const localBookings = () => readList<StoredBooking>(K_BOOKINGS);
 
 export type Availability = { date: string; booked: number; left: number; status: "available" | "limited" | "full" };
 
-export async function checkAvailability(date: string): Promise<ActionResult<Availability>> {
+export async function checkAvailability(date: string, userId?: string): Promise<ActionResult<Availability>> {
   if (!isDate(date)) return { ok: false, error: "Please pick a valid date." };
   if (date < todayIST()) return { ok: false, error: "That date has passed — please choose an upcoming date." };
-  const booked = localBookings().filter((b) => b.eventDate === date && ["pending", "confirmed", "in_progress"].includes(b.status)).length;
+  let booked = localBookings().filter((b) => b.eventDate === date && ["pending", "confirmed", "in_progress"].includes(b.status)).length;
+  // When signed in, count this customer's bookings for the date from Firestore
+  // (database rules only allow reading your own bookings — that's fine, this
+  // indicator is guidance; the admin dashboard is the final authority).
+  const db = getFirebaseDb();
+  if (firebaseEnabled && db && userId) {
+    try {
+      const snap = await getDocs(
+        query(collection(db, "bookings"), where("userId", "==", userId), where("eventDate", "==", date)),
+      );
+      booked = snap.docs.filter((d) => ["pending", "confirmed", "in_progress"].includes(String(d.data().status))).length;
+    } catch {
+      /* keep the local count */
+    }
+  }
   const left = Math.max(0, MAX_EVENTS_PER_DAY - booked);
   return { ok: true, date, booked, left, status: left === 0 ? "full" : left === 1 ? "limited" : "available" };
 }
@@ -121,6 +137,9 @@ export type BookingInput = {
   addons?: string[];
   referral?: string;
   notes?: string;
+  /** Signed-in visitor account (required when Firebase is configured). */
+  userId?: string;
+  userEmail?: string;
 };
 
 export async function createBooking(input: BookingInput): Promise<ActionResult<{ code: string; low: number; high: number; total: number }>> {
@@ -146,6 +165,50 @@ export async function createBooking(input: BookingInput): Promise<ActionResult<{
   const est = estimateCost({ eventType, guests, venueType, level, services, addons: addonIds });
 
   const code = makeCode();
+  const bookingRecord = {
+    name,
+    phone,
+    email: email || null,
+    eventType,
+    eventDate,
+    timeSlot: pick(input.timeSlot, timeSlots),
+    city: str(input.city, 80) || null,
+    venue: str(input.venue, 300) || null,
+    venueType,
+    guests,
+    level,
+    budget: pick(input.budget, budgets),
+    theme: str(input.theme, 160) || null,
+    services,
+    addons: addonIds,
+    referral: pick(input.referral, referralSources),
+    notes: str(input.notes, 2000) || null,
+    estimate: est.total,
+    status: "pending",
+  };
+
+  const db = getFirebaseDb();
+  if (firebaseEnabled && db) {
+    if (!input.userId) {
+      return { ok: false, error: "Please login with your free account first (takes 10 seconds with Google) — then your booking is saved to your account instantly. In a hurry? Use the WhatsApp button instead." };
+    }
+    try {
+      await addDoc(collection(db, "bookings"), {
+        ...bookingRecord,
+        bookingCode: code,
+        userId: input.userId,
+        userEmail: input.userEmail ?? null,
+        adminNote: null,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    } catch (err) {
+      // Never lose a customer because of a config hiccup: keep the local copy
+      // (WhatsApp hand-off still carries the details) and log loudly.
+      console.error("[createBooking] Firestore save failed, saved locally only:", err);
+    }
+  }
+
   append<StoredBooking>(K_BOOKINGS, {
     code,
     name,
@@ -190,11 +253,44 @@ export type TrackedBooking = {
   createdAt: string;
 };
 
-export async function trackBooking(code: string, phone: string): Promise<ActionResult<{ booking: TrackedBooking }>> {
+export async function trackBooking(code: string, phone: string, userId?: string): Promise<ActionResult<{ booking: TrackedBooking }>> {
   const c = str(code, 12).toUpperCase();
   if (!/^DD-[A-Z0-9]{6}$/.test(c)) return { ok: false, error: "Booking IDs look like DD-AB12CD." };
   const p = normPhone(str(phone, 20));
   if (!p) return { ok: false, error: "Enter the 10-digit mobile number used for booking." };
+  const digitsFs = (s: unknown) => String(s ?? "").replace(/\D/g, "").slice(-10);
+  const db = getFirebaseDb();
+  if (firebaseEnabled && db && userId) {
+    try {
+      const snap = await getDocs(query(collection(db, "bookings"), where("userId", "==", userId), where("bookingCode", "==", c), limit(1)));
+      const docSnap = snap.docs[0];
+      if (docSnap && digitsFs(docSnap.data().phone) === digitsFs(p)) {
+        const d = docSnap.data();
+        const created = (d.createdAt as { toDate?: () => Date } | undefined)?.toDate?.();
+        return {
+          ok: true,
+          booking: {
+            code: String(d.bookingCode),
+            name: String(d.name ?? ""),
+            eventType: String(d.eventType ?? ""),
+            eventDate: String(d.eventDate ?? ""),
+            timeSlot: (d.timeSlot as string | null) ?? null,
+            city: (d.city as string | null) ?? null,
+            venue: (d.venue as string | null) ?? null,
+            guests: (d.guests as number | null) ?? null,
+            status: String(d.status ?? "pending"),
+            estimate: (d.estimate as number | null) ?? null,
+            services: (d.services as string[]) ?? [],
+            addons: (d.addons as string[]) ?? [],
+            adminNote: (d.adminNote as string | null) ?? null,
+            createdAt: created ? created.toISOString() : new Date().toISOString(),
+          },
+        };
+      }
+    } catch {
+      /* fall through to the on-device copy */
+    }
+  }
   const digits = (s: string) => s.replace(/\D/g, "").slice(-10);
   const b = localBookings().find((x) => x.code === c && digits(x.phone) === digits(p));
   if (!b) {

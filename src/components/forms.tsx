@@ -5,6 +5,7 @@ import { Suspense, useState, useTransition, type FormEvent, type ReactNode } fro
 import { useSearchParams } from "next/navigation";
 import { CalendarDays, CheckCircle2, Loader2, MapPin, PhoneCall, Search, Send, Star, Users } from "lucide-react";
 import { submitInquiry, submitReview, subscribe, trackBooking, type TrackedBooking } from "@/lib/static-actions";
+import { useAuth } from "@/lib/auth-context";
 import { WhatsAppIcon } from "./icons";
 import { addons, bookingStatuses, coreServices, eventTypeLabel, eventTypes, statusMeta } from "@/lib/catalog";
 import { inr } from "@/lib/pricing";
@@ -268,6 +269,7 @@ export function NewsletterForm() {
 /* ---------------- booking tracker ---------------- */
 
 export function TrackForm({ initialCode = "" }: { initialCode?: string }) {
+  const { user } = useAuth();
   const [pending, start] = useTransition();
   const [error, setError] = useState("");
   const [booking, setBooking] = useState<TrackedBooking | null>(null);
@@ -276,7 +278,7 @@ export function TrackForm({ initialCode = "" }: { initialCode?: string }) {
     e.preventDefault();
     const data = fd(e);
     start(async () => {
-      const res = await trackBooking(data.code ?? "", data.phone ?? "");
+      const res = await trackBooking(data.code ?? "", data.phone ?? "", user?.uid);
       if (res.ok) {
         setBooking(res.booking);
         setError("");

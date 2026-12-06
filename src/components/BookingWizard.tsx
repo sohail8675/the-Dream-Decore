@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState, useTransition, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, CalendarCheck, Check, CheckCircle2, Loader2, Pencil, Phone, Sparkles } from "lucide-react";
 import { checkAvailability, createBooking } from "@/lib/static-actions";
+import { useAuth } from "@/lib/auth-context";
 import { Icon, ServiceBadge, WhatsAppIcon } from "./icons";
 import { Img } from "./Img";
 import { CopyButton, useTodayIST } from "./interactive";
@@ -98,17 +99,18 @@ export function BookingWizard({ initial }: { initial: WizardInitial }) {
   const [result, setResult] = useState<{ code: string; low: number; high: number } | null>(null);
   const [serverError, setServerError] = useState("");
   const min = useTodayIST();
+  const { user, enabled: accountsEnabled } = useAuth();
 
   useEffect(() => {
     if (!f.eventDate) return;
     const t = window.setTimeout(() => {
       startCheck(async () => {
-        const r = await checkAvailability(f.eventDate);
+        const r = await checkAvailability(f.eventDate, user?.uid);
         setAvail(r.ok ? { status: r.status, left: r.left } : { error: r.error });
       });
     }, 300);
     return () => window.clearTimeout(t);
-  }, [f.eventDate]);
+  }, [f.eventDate, user?.uid]);
 
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setF((p) => ({ ...p, [k]: v }));
   const toggle = (k: "services" | "addons", v: string) =>
@@ -150,6 +152,11 @@ export function BookingWizard({ initial }: { initial: WizardInitial }) {
   };
 
   const submit = () => {
+    if (accountsEnabled && !user) {
+      setServerError("Please login with your free account first (10 seconds with Google) — your booking will be saved to your account and you can track it anytime. In a hurry? WhatsApp us instead.");
+      scrollTop();
+      return;
+    }
     if (!validate(0) ) return setStep(0);
     if (!validate(2)) return setStep(2);
     if (!validate(3)) return;
@@ -173,6 +180,8 @@ export function BookingWizard({ initial }: { initial: WizardInitial }) {
         addons: f.addons,
         referral: f.referral,
         notes: f.notes,
+        userId: user?.uid,
+        userEmail: user?.email ?? undefined,
       });
       if (res.ok) {
         setResult({ code: res.code, low: res.low, high: res.high });
@@ -231,6 +240,11 @@ export function BookingWizard({ initial }: { initial: WizardInitial }) {
             <Link href={`/track?code=${result.code}`} className="btn btn-ghost">
               Track booking
             </Link>
+            {accountsEnabled && user && (
+              <Link href="/account" className="btn btn-sun">
+                View in My Bookings
+              </Link>
+            )}
             <Link href="/" className="btn btn-maroon">
               Back to home
             </Link>
@@ -558,6 +572,17 @@ export function BookingWizard({ initial }: { initial: WizardInitial }) {
               I understand this is a booking request — The Dream Decors will contact me to confirm availability, design and the final quote.
             </label>
             <Err msg={errors.agree} />
+            {accountsEnabled && !user && (
+              <div className="rounded-2xl bg-sun-50 p-4 text-sm text-ink/80 ring-1 ring-sun-200">
+                <b>One last step:</b> login with your free account so this booking is saved and trackable anytime.
+                <div className="mt-3 flex flex-wrap gap-2">
+                  <Link href="/login?next=/book" className="btn btn-maroon btn-sm">Login / Sign up (free)</Link>
+                  <a href={waHref("Hi The Dream Decors! I want to book an event decoration.")} target="_blank" rel="noopener noreferrer" className="btn btn-wa btn-sm">
+                    <WhatsAppIcon className="h-4 w-4" /> Book on WhatsApp instead
+                  </a>
+                </div>
+              </div>
+            )}
             {serverError && <p className="rounded-2xl bg-red-50 p-4 text-sm font-medium text-red-700">{serverError}</p>}
           </div>
         )}
