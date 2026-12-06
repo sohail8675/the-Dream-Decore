@@ -29,12 +29,12 @@ export function Hero({ rating, reviewCount }: { rating: number; reviewCount: num
 
       <div className="container-x relative grid grid-cols-12 items-end gap-x-3 pt-6 sm:pt-8 lg:gap-x-10 lg:pt-10">
         {/* Uploaded team portrait, framed independently of the other site images. */}
-        <div className="relative col-span-7 self-center py-4 lg:col-span-6 lg:row-span-2 lg:py-10">
+        <div className="relative col-span-7 self-end pt-4 lg:col-span-6 lg:row-span-2 lg:pt-10">
           <HiBadge className="absolute -left-1 top-0 z-20 sm:left-2 lg:left-0" size="text-4xl sm:text-6xl lg:text-7xl" />
           <div className="absolute inset-x-[6%] bottom-[4%] top-[14%] rounded-full bg-maroon-700/15 blur-2xl" aria-hidden />
-          <div className="relative z-10 mx-auto w-full max-w-[300px] overflow-hidden rounded-[1.5rem] border-4 border-white bg-white shadow-[0_20px_50px_-20px_rgba(94,22,27,0.4)] sm:max-w-[420px] sm:rounded-[2.5rem] sm:border-[6px] lg:max-w-[480px] xl:max-w-[520px]">
+          <div className="relative z-10 mx-auto w-full max-w-[300px] sm:max-w-[420px] lg:max-w-[480px] xl:max-w-[520px]">
             <Img
-              src="/images/home-team.webp"
+              src="/images/home-team-cutout.webp"
               alt="The Dream Decors team — illustrated portrait of a woman in a black abaya and beige scarf beside a man in a blue checked shirt"
               loading="eager"
               fetchPriority="high"
