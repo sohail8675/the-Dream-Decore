@@ -1,3 +1,4 @@
+import { workCards } from "./work";
 import * as catalog from "../catalog";
 import * as content from "../content";
 import { navLinks, site } from "../site";
@@ -36,14 +37,7 @@ export const cmsDefaults = {
     galleryCategories: catalog.galleryCategories,
   },
   content: { ...content },
-  work: [
-    { label: "Wedding", src: "/images/wedding-stage.jpg", cat: "wedding" },
-    { label: "Birthday", src: catalog.coreServices[2].image, cat: "birthday" },
-    { label: "Party Plot", src: "/images/party-plot.jpg", cat: "party-plot" },
-    { label: "Entry", src: catalog.coreServices[4].image, cat: "entry" },
-    { label: "Indoor", src: "/images/balloon-heart.jpg", cat: "indoor" },
-    { label: "Outdoor", src: catalog.coreServices[7].image, cat: "outdoor" },
-  ],
+  work: workCards,
   home: homeSections,
   design: {
     primary: "#7a1e24", accent: "#ffd21f", background: "#fff9ec",

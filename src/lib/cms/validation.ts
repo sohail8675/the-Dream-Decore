@@ -1,3 +1,4 @@
+import { isPreviousDefaultWork, workCards } from "./work";
 import { cmsDefaults, type SiteContent } from "./defaults";
 
 export function safeImageUrl(value: string) {
@@ -72,5 +73,7 @@ export function validateContent(raw: unknown): SiteContent {
     }
   }
   if (new TextEncoder().encode(JSON.stringify(v)).length > 750000) throw new Error("Website content is too large. Use image links, not image files.");
-  return v;
+  // A previously published untouched default must not hide this release.
+  // This changes only work cards, never the saved document or other settings.
+  return isPreviousDefaultWork(v.work) ? { ...v, work: workCards.map(card => ({ ...card })) } : v;
 }

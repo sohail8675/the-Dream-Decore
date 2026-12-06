@@ -119,3 +119,38 @@ test('new bookings store edited estimate and edited time options; previous recor
   data.catalog.addons[0].price=50000;assert.equal(JSON.parse(store.dd_bookings_v1)[0].estimate,expected.total);
   delete global.window;
 });
+
+
+test('work cards match the six supplied photos, in order, with existing layout unchanged', () => {
+  const cards = cmsDefaults.work;
+  assert.deepEqual(cards.map(c=>c.label), ['Birthday','Bridal Entry','Outdoor Birthday','Indoor Birthday','Baby Fog Entry','Photo Shoot']);
+  for (const c of cards) {
+    assert.ok(fs.existsSync(path.join(root,'public',c.src)),c.src);
+    assert.ok(c.cat === 'all' || cmsDefaults.catalog.galleryCategories.some(category => category.value === c.cat));
+  }
+  const html = render(React.createElement(WorkStrip));
+  assert.equal((html.match(/class="group flex flex-col items-center"/g)||[]).length,6);
+  assert.match(html,/lg:grid-cols-3/);
+  assert.match(html,/aspect-\[4\/3\]/);
+  for (const c of cards) assert.ok(html.includes(c.src));
+});
+
+test('older untouched CMS work cards receive the update without changing other content', () => {
+  const data=copy();
+  const catalog=require('../src/lib/catalog.ts');
+  data.work=[
+    {label:'Wedding',src:'/images/wedding-stage.jpg',cat:'wedding'},
+    {label:'Birthday',src:catalog.coreServices[2].image,cat:'birthday'},
+    {label:'Party Plot',src:'/images/party-plot.jpg',cat:'party-plot'},
+    {label:'Entry',src:catalog.coreServices[4].image,cat:'entry'},
+    {label:'Indoor',src:'/images/balloon-heart.jpg',cat:'indoor'},
+    {label:'Outdoor',src:catalog.coreServices[7].image,cat:'outdoor'},
+  ];
+  data.site.name='Keep this edited business name';
+  const result=validateContent(data);
+  assert.deepEqual(result.work,cmsDefaults.work);
+  assert.equal(result.site.name,'Keep this edited business name');
+  assert.equal(data.work[0].label,'Wedding'); // no mutation of saved content
+  data.work[0].label='My custom wedding card';
+  assert.equal(validateContent(data).work[0].label,'My custom wedding card');
+});
