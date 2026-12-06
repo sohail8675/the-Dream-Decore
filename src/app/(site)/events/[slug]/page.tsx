@@ -9,11 +9,15 @@ import { Img } from "@/components/Img";
 import { ServiceBadge, WhatsAppIcon } from "@/components/icons";
 import { coreServices, eventTypes } from "@/lib/catalog";
 import { getPortfolioEvent, getPortfolioEvents } from "@/lib/queries";
+import { seedEvents } from "@/lib/content";
 import { waHref } from "@/lib/site";
 
-export const dynamic = "force-dynamic";
-
 type Params = Promise<{ slug: string }>;
+
+/** Pre-build a static page for every sample event (GitHub Pages friendly). */
+export function generateStaticParams() {
+  return seedEvents.map((e) => ({ slug: e.slug }));
+}
 
 const typeMap: Record<string, string> = {
   reception: "reception",

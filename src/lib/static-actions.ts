@@ -1,12 +1,20 @@
-"use server";
+/**
+ * Client-side replacements for the old server actions (src/app/actions.ts).
+ *
+ * Why this file exists: GitHub Pages can only serve finished HTML/CSS/JS —
+ * there is no server and no database. So forms now work entirely in the
+ * visitor's browser:
+ *  - bookings / enquiries / reviews / subscribers are saved in the visitor's
+ *    own browser (localStorage) so the booking tracker works on their device;
+ *  - the success screens invite the visitor to send the same details to the
+ *    business on WhatsApp, which is how the owner actually receives them.
+ *
+ * The function signatures and result shapes are identical to the old server
+ * actions, so the form components barely had to change.
+ */
 
-import { randomInt } from "node:crypto";
-import { revalidatePath } from "next/cache";
-import { db } from "@/db";
-import { bookings, inquiries, reviews, subscribers } from "@/db/schema";
-import { addons, budgets, coreServices, eventTypes, levels, referralSources, timeSlots, venueTypes } from "@/lib/catalog";
-import { estimateCost } from "@/lib/pricing";
-import { findBooking, getAvailability, type Availability } from "@/lib/queries";
+import { addons, budgets, coreServices, eventTypes, levels, MAX_EVENTS_PER_DAY, referralSources, timeSlots, venueTypes } from "./catalog";
+import { estimateCost } from "./pricing";
 
 export type ActionResult<T = unknown> = ({ ok: true } & T) | { ok: false; error: string; fields?: Record<string, string> };
 
@@ -24,23 +32,73 @@ function normPhone(v: string) {
 
 function makeCode() {
   const A = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let s = "";
-  for (let i = 0; i < 6; i++) s += A[randomInt(A.length)];
-  return `DD-${s}`;
+  const buf = new Uint32Array(6);
+  (globalThis.crypto ?? window.crypto).getRandomValues(buf);
+  return `DD-${Array.from(buf, (n) => A[n % A.length]).join("")}`;
 }
 
-function isUniqueViolation(e: unknown) {
-  const err = e as { code?: string; cause?: { code?: string } } | null;
-  return err?.code === "23505" || err?.cause?.code === "23505";
+/* ---------------- localStorage storage (this device only) ---------------- */
+
+const K_BOOKINGS = "dd_bookings_v1";
+const K_INQUIRIES = "dd_inquiries_v1";
+const K_REVIEWS = "dd_reviews_pending_v1";
+const K_SUBSCRIBERS = "dd_subscribers_v1";
+
+function readList<T>(key: string): T[] {
+  try {
+    const raw = window.localStorage.getItem(key);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? (parsed as T[]) : [];
+  } catch {
+    return [];
+  }
 }
+
+function append<T>(key: string, item: T) {
+  try {
+    window.localStorage.setItem(key, JSON.stringify([...readList<T>(key), item]));
+  } catch {
+    /* storage unavailable (private mode) — the WhatsApp hand-off still works */
+  }
+}
+
+export type StoredBooking = {
+  code: string;
+  name: string;
+  phone: string;
+  email: string | null;
+  eventType: string;
+  eventDate: string;
+  timeSlot: string | null;
+  city: string | null;
+  venue: string | null;
+  venueType: string;
+  guests: number;
+  level: string;
+  budget: string | null;
+  theme: string | null;
+  services: string[];
+  addons: string[];
+  referral: string | null;
+  notes: string | null;
+  estimate: number;
+  status: string;
+  adminNote: string | null;
+  createdAt: string;
+};
+
+const localBookings = () => readList<StoredBooking>(K_BOOKINGS);
 
 /* ---------------- availability ---------------- */
+
+export type Availability = { date: string; booked: number; left: number; status: "available" | "limited" | "full" };
 
 export async function checkAvailability(date: string): Promise<ActionResult<Availability>> {
   if (!isDate(date)) return { ok: false, error: "Please pick a valid date." };
   if (date < todayIST()) return { ok: false, error: "That date has passed — please choose an upcoming date." };
-  const a = await getAvailability(date);
-  return { ok: true, ...a };
+  const booked = localBookings().filter((b) => b.eventDate === date && ["pending", "confirmed", "in_progress"].includes(b.status)).length;
+  const left = Math.max(0, MAX_EVENTS_PER_DAY - booked);
+  return { ok: true, date, booked, left, status: left === 0 ? "full" : left === 1 ? "limited" : "available" };
 }
 
 /* ---------------- bookings ---------------- */
@@ -87,39 +145,32 @@ export async function createBooking(input: BookingInput): Promise<ActionResult<{
   const guests = Math.max(1, Math.min(10000, Math.round(Number(input.guests) || 100)));
   const est = estimateCost({ eventType, guests, venueType, level, services, addons: addonIds });
 
-  for (let attempt = 0; attempt < 4; attempt++) {
-    const code = makeCode();
-    try {
-      await db.insert(bookings).values({
-        code,
-        name,
-        phone,
-        email: email || null,
-        eventType,
-        eventDate,
-        timeSlot: pick(input.timeSlot, timeSlots),
-        city: str(input.city, 80) || null,
-        venue: str(input.venue, 300) || null,
-        venueType,
-        guests,
-        level,
-        budget: pick(input.budget, budgets),
-        theme: str(input.theme, 160) || null,
-        services,
-        addons: addonIds,
-        referral: pick(input.referral, referralSources),
-        notes: str(input.notes, 2000) || null,
-        estimate: est.total,
-      });
-      revalidatePath("/admin");
-      return { ok: true, code, low: est.low, high: est.high, total: est.total };
-    } catch (err) {
-      if (isUniqueViolation(err) && attempt < 3) continue;
-      console.error("[createBooking]", err);
-      return { ok: false, error: "We couldn't save your booking right now. Please call or WhatsApp us on 83330 09560." };
-    }
-  }
-  return { ok: false, error: "Please try again in a moment." };
+  const code = makeCode();
+  append<StoredBooking>(K_BOOKINGS, {
+    code,
+    name,
+    phone,
+    email: email || null,
+    eventType,
+    eventDate,
+    timeSlot: pick(input.timeSlot, timeSlots),
+    city: str(input.city, 80) || null,
+    venue: str(input.venue, 300) || null,
+    venueType,
+    guests,
+    level,
+    budget: pick(input.budget, budgets),
+    theme: str(input.theme, 160) || null,
+    services,
+    addons: addonIds,
+    referral: pick(input.referral, referralSources),
+    notes: str(input.notes, 2000) || null,
+    estimate: est.total,
+    status: "pending",
+    adminNote: null,
+    createdAt: new Date().toISOString(),
+  });
+  return { ok: true, code, low: est.low, high: est.high, total: est.total };
 }
 
 export type TrackedBooking = {
@@ -144,32 +195,33 @@ export async function trackBooking(code: string, phone: string): Promise<ActionR
   if (!/^DD-[A-Z0-9]{6}$/.test(c)) return { ok: false, error: "Booking IDs look like DD-AB12CD." };
   const p = normPhone(str(phone, 20));
   if (!p) return { ok: false, error: "Enter the 10-digit mobile number used for booking." };
-  try {
-    const b = await findBooking(c, p);
-    if (!b) return { ok: false, error: "No booking found for that ID and phone number." };
+  const digits = (s: string) => s.replace(/\D/g, "").slice(-10);
+  const b = localBookings().find((x) => x.code === c && digits(x.phone) === digits(p));
+  if (!b) {
     return {
-      ok: true,
-      booking: {
-        code: b.code,
-        name: b.name,
-        eventType: b.eventType,
-        eventDate: b.eventDate,
-        timeSlot: b.timeSlot,
-        city: b.city,
-        venue: b.venue,
-        guests: b.guests,
-        status: b.status,
-        estimate: b.estimate,
-        services: b.services,
-        addons: b.addons,
-        adminNote: b.adminNote,
-        createdAt: b.createdAt.toISOString(),
-      },
+      ok: false,
+      error: "We couldn't find this booking on this device. If you booked here recently, check the ID and number — or WhatsApp us on 83330 09560 and we'll find it for you.",
     };
-  } catch (err) {
-    console.error("[trackBooking]", err);
-    return { ok: false, error: "We couldn't look that up right now. Please call 83330 09560." };
   }
+  return {
+    ok: true,
+    booking: {
+      code: b.code,
+      name: b.name,
+      eventType: b.eventType,
+      eventDate: b.eventDate,
+      timeSlot: b.timeSlot,
+      city: b.city,
+      venue: b.venue,
+      guests: b.guests,
+      status: b.status,
+      estimate: b.estimate,
+      services: b.services,
+      addons: b.addons,
+      adminNote: b.adminNote,
+      createdAt: b.createdAt,
+    },
+  };
 }
 
 /* ---------------- inquiries / callbacks ---------------- */
@@ -196,22 +248,17 @@ export async function submitInquiry(input: InquiryInput): Promise<ActionResult> 
   const message = str(input.message, 3000);
   if (kind === "contact" && message.length < 5) fields.message = "Tell us a little about your event.";
   if (Object.keys(fields).length || !phone) return { ok: false, error: "Please check the highlighted fields.", fields };
-  try {
-    await db.insert(inquiries).values({
-      kind,
-      name,
-      phone,
-      email: email || null,
-      subject: str(input.subject, 160) || null,
-      message: message || null,
-      preferredTime: str(input.preferredTime, 60) || null,
-    });
-    revalidatePath("/admin");
-    return { ok: true };
-  } catch (err) {
-    console.error("[submitInquiry]", err);
-    return { ok: false, error: "Something went wrong. Please WhatsApp us on 83330 09560." };
-  }
+  append(K_INQUIRIES, {
+    kind,
+    name,
+    phone,
+    email: email || null,
+    subject: str(input.subject, 160) || null,
+    message: message || null,
+    preferredTime: str(input.preferredTime, 60) || null,
+    createdAt: new Date().toISOString(),
+  });
+  return { ok: true };
 }
 
 /* ---------------- reviews ---------------- */
@@ -227,21 +274,15 @@ export async function submitReview(input: ReviewInput): Promise<ActionResult> {
   const message = str(input.message, 1200);
   if (message.length < 10) fields.message = "Please write at least a sentence about your experience.";
   if (Object.keys(fields).length) return { ok: false, error: "Please check the highlighted fields.", fields };
-  try {
-    await db.insert(reviews).values({
-      name,
-      location: str(input.location, 120) || null,
-      eventType: str(input.eventType, 80) || null,
-      rating,
-      message,
-      approved: false,
-    });
-    revalidatePath("/admin");
-    return { ok: true };
-  } catch (err) {
-    console.error("[submitReview]", err);
-    return { ok: false, error: "Couldn't submit your review right now. Please try again." };
-  }
+  append(K_REVIEWS, {
+    name,
+    location: str(input.location, 120) || null,
+    eventType: str(input.eventType, 80) || null,
+    rating,
+    message,
+    createdAt: new Date().toISOString(),
+  });
+  return { ok: true };
 }
 
 /* ---------------- newsletter ---------------- */
@@ -251,12 +292,7 @@ export async function subscribe(contact: string): Promise<ActionResult<{ message
   const phone = normPhone(v);
   const value = phone ?? (isEmail(v) ? v.toLowerCase() : null);
   if (!value) return { ok: false, error: "Enter a valid email or 10-digit WhatsApp number." };
-  try {
-    const rows = await db.insert(subscribers).values({ contact: value }).onConflictDoNothing().returning({ id: subscribers.id });
-    revalidatePath("/admin");
-    return { ok: true, message: rows.length ? "You're in! Expect beautiful ideas soon." : "You're already subscribed — thank you!" };
-  } catch (err) {
-    console.error("[subscribe]", err);
-    return { ok: false, error: "Couldn't subscribe right now. Please try again." };
-  }
+  const existing = readList<string>(K_SUBSCRIBERS);
+  if (!existing.includes(value)) append<string>(K_SUBSCRIBERS, value);
+  return { ok: true, message: existing.includes(value) ? "You're already subscribed — thank you!" : "You're in! Expect beautiful ideas soon." };
 }

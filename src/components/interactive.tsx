@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore, useTransition } from "react";
 import { CalendarCheck, Check, ChevronLeft, ChevronRight, Copy, Loader2, Quote, Search } from "lucide-react";
-import { checkAvailability } from "@/app/actions";
+import { checkAvailability } from "@/lib/static-actions";
 import { Stars } from "./decor";
 import { eventTypes } from "@/lib/catalog";
 

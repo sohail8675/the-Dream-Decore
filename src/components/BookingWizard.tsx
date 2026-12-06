@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useMemo, useState, useTransition, type ReactNode } from "react";
 import { ArrowLeft, ArrowRight, CalendarCheck, Check, CheckCircle2, Loader2, Pencil, Phone, Sparkles } from "lucide-react";
-import { checkAvailability, createBooking } from "@/app/actions";
+import { checkAvailability, createBooking } from "@/lib/static-actions";
 import { Icon, ServiceBadge, WhatsAppIcon } from "./icons";
 import { Img } from "./Img";
 import { CopyButton, useTodayIST } from "./interactive";

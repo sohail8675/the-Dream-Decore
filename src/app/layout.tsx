@@ -15,6 +15,9 @@ import { RevealObserver } from "@/components/RevealObserver";
 import { coreServices } from "@/lib/catalog";
 import { site } from "@/lib/site";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+const ogImage = `${basePath}/og-image.jpg`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
@@ -40,9 +43,9 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: "The Dream Decors | Event Management",
     description: site.promise,
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "The Dream Decors – Event Management" }],
+    images: [{ url: ogImage, width: 1200, height: 630, alt: "The Dream Decors – Event Management" }],
   },
-  twitter: { card: "summary_large_image", images: ["/og-image.jpg"] },
+  twitter: { card: "summary_large_image", images: [ogImage] },
 };
 
 export const viewport: Viewport = {

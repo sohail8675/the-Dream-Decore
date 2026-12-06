@@ -57,13 +57,15 @@ let seeding: Promise<void> | null = null;
 export function ensureSeed() {
   if (!seeding) {
     seeding = (async () => {
-      const [ev] = await db.select({ value: count() }).from(portfolioEvents);
+      const database = db;
+      if (!database) throw new Error("DATABASE_URL is not set — using built-in sample content.");
+      const [ev] = await database.select({ value: count() }).from(portfolioEvents);
       if (Number(ev?.value ?? 0) === 0) {
-        await db.insert(portfolioEvents).values(seedEvents).onConflictDoNothing();
+        await database.insert(portfolioEvents).values(seedEvents).onConflictDoNothing();
       }
-      const [rv] = await db.select({ value: count() }).from(reviews);
+      const [rv] = await database.select({ value: count() }).from(reviews);
       if (Number(rv?.value ?? 0) === 0) {
-        await db.insert(reviews).values(seedReviews);
+        await database.insert(reviews).values(seedReviews);
       }
     })().catch((err) => {
       seeding = null;
@@ -77,9 +79,11 @@ export function ensureSeed() {
 
 export async function getPortfolioEvents(opts: { featured?: boolean; limit?: number } = {}) {
   const limit = opts.limit ?? 200;
+  const database = db;
+  if (!database) return (opts.featured ? fallbackEvents.filter((e) => e.featured) : fallbackEvents).slice(0, limit);
   try {
     await ensureSeed();
-    return await db
+    return await database
       .select()
       .from(portfolioEvents)
       .where(opts.featured ? eq(portfolioEvents.featured, true) : undefined)
@@ -92,9 +96,11 @@ export async function getPortfolioEvents(opts: { featured?: boolean; limit?: num
 }
 
 export async function getPortfolioEvent(slug: string) {
+  const database = db;
+  if (!database) return fallbackEvents.find((e) => e.slug === slug) ?? null;
   try {
     await ensureSeed();
-    const [row] = await db.select().from(portfolioEvents).where(eq(portfolioEvents.slug, slug)).limit(1);
+    const [row] = await database.select().from(portfolioEvents).where(eq(portfolioEvents.slug, slug)).limit(1);
     return row ?? null;
   } catch (err) {
     console.error("[queries] getPortfolioEvent fallback:", err);
@@ -103,9 +109,11 @@ export async function getPortfolioEvent(slug: string) {
 }
 
 export async function getApprovedReviews(limit = 60) {
+  const database = db;
+  if (!database) return fallbackReviews.slice(0, limit);
   try {
     await ensureSeed();
-    return await db
+    return await database
       .select()
       .from(reviews)
       .where(eq(reviews.approved, true))
@@ -121,11 +129,16 @@ export type ReviewStats = { average: number; total: number; distribution: { star
 
 export async function getReviewStats(): Promise<ReviewStats> {
   let list: { rating: number }[];
-  try {
-    await ensureSeed();
-    list = await db.select({ rating: reviews.rating }).from(reviews).where(eq(reviews.approved, true));
-  } catch {
+  const database = db;
+  if (!database) {
     list = fallbackReviews;
+  } else {
+    try {
+      await ensureSeed();
+      list = await database.select({ rating: reviews.rating }).from(reviews).where(eq(reviews.approved, true));
+    } catch {
+      list = fallbackReviews;
+    }
   }
   const total = list.length;
   const sum = list.reduce((a, r) => a + r.rating, 0);
@@ -139,8 +152,10 @@ export async function getReviewStats(): Promise<ReviewStats> {
 export type Availability = { date: string; booked: number; left: number; status: "available" | "limited" | "full" };
 
 export async function getAvailability(date: string): Promise<Availability> {
+  const database = db;
+  if (!database) return { date, booked: 0, left: MAX_EVENTS_PER_DAY, status: "available" };
   try {
-    const [row] = await db
+    const [row] = await database
       .select({ value: count() })
       .from(bookings)
       .where(and(eq(bookings.eventDate, date), inArray(bookings.status, ["pending", "confirmed", "in_progress"])));
@@ -153,7 +168,10 @@ export async function getAvailability(date: string): Promise<Availability> {
 }
 
 export async function findBooking(code: string, phone: string) {
-  const [row] = await db.select().from(bookings).where(eq(bookings.code, code.trim().toUpperCase())).limit(1);
+  const database = db;
+  // Callers (trackBooking) catch this and show a friendly "call us" message.
+  if (!database) throw new Error("DATABASE_URL is not set — booking lookup is unavailable.");
+  const [row] = await database.select().from(bookings).where(eq(bookings.code, code.trim().toUpperCase())).limit(1);
   if (!row) return null;
   const digits = (s: string) => s.replace(/\D/g, "").slice(-10);
   return digits(row.phone) === digits(phone) ? row : null;
@@ -162,13 +180,16 @@ export async function findBooking(code: string, phone: string) {
 /* ---------- admin ---------- */
 
 export async function getAdminData() {
+  const database = db;
+  // The /admin page catches this and shows its "Database unavailable" screen.
+  if (!database) throw new Error("DATABASE_URL is not set — the dashboard needs a database (see README).");
   await ensureSeed().catch(() => undefined);
   const [b, i, r, e, s] = await Promise.all([
-    db.select().from(bookings).orderBy(desc(bookings.createdAt)),
-    db.select().from(inquiries).orderBy(desc(inquiries.createdAt)),
-    db.select().from(reviews).orderBy(desc(reviews.createdAt)),
-    db.select().from(portfolioEvents).orderBy(sql`${portfolioEvents.eventDate} desc nulls last`, desc(portfolioEvents.id)),
-    db.select().from(subscribers).orderBy(desc(subscribers.createdAt)),
+    database.select().from(bookings).orderBy(desc(bookings.createdAt)),
+    database.select().from(inquiries).orderBy(desc(inquiries.createdAt)),
+    database.select().from(reviews).orderBy(desc(reviews.createdAt)),
+    database.select().from(portfolioEvents).orderBy(sql`${portfolioEvents.eventDate} desc nulls last`, desc(portfolioEvents.id)),
+    database.select().from(subscribers).orderBy(desc(subscribers.createdAt)),
   ]);
   return { bookings: b, inquiries: i, reviews: r, events: e, subscribers: s };
 }

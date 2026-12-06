@@ -1,4 +1,6 @@
 import type { MetadataRoute } from "next";
+
+export const dynamic = "force-static";
 import { coreServices } from "@/lib/catalog";
 import { seedEvents } from "@/lib/content";
 import { site } from "@/lib/site";

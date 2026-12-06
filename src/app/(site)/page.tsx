@@ -19,8 +19,6 @@ import {
 import { AvailabilityChecker } from "@/components/interactive";
 import { getApprovedReviews, getPortfolioEvents, getReviewStats } from "@/lib/queries";
 
-export const dynamic = "force-dynamic";
-
 export default async function HomePage() {
   const [events, reviews, stats] = await Promise.all([
     getPortfolioEvents({ featured: true, limit: 6 }),

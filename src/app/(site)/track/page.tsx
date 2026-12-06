@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/decor";
-import { TrackForm } from "@/components/forms";
+import { TrackFromUrlSuspense } from "@/components/forms";
 import { WhatsAppIcon } from "@/components/icons";
 import { site, waHref } from "@/lib/site";
 
@@ -10,9 +10,7 @@ export const metadata: Metadata = {
   description: "Check the status of your decoration booking with The Dream Decors using your booking ID.",
 };
 
-export default async function TrackPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const sp = await searchParams;
-  const code = typeof sp.code === "string" ? sp.code : "";
+export default function TrackPage() {
   return (
     <>
       <PageHero
@@ -23,7 +21,7 @@ export default async function TrackPage({ searchParams }: { searchParams: Promis
       />
       <section className="py-14 sm:py-16">
         <div className="container-x max-w-4xl">
-          <TrackForm initialCode={code} />
+          <TrackFromUrlSuspense />
           <div className="mt-10 grid gap-4 sm:grid-cols-3">
             {[
               { t: "Lost your booking ID?", d: "WhatsApp us your name and event date — we'll find it for you." },
