@@ -25,7 +25,9 @@ export function CountUp({ value, suffix = "", duration = 1800 }: { value: number
         io.disconnect();
         const t0 = performance.now();
         const tick = (t: number) => {
-          const p = Math.min(1, (t - t0) / duration);
+          // A frame timestamp can precede the observer callback on some browsers.
+          // Clamp both ends so animated business numbers never become negative.
+          const p = Math.max(0, Math.min(1, (t - t0) / Math.max(1, duration)));
           setV(Math.round(value * (1 - Math.pow(1 - p, 3))));
           if (p < 1) raf = requestAnimationFrame(tick);
         };
