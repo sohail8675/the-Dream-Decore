@@ -95,6 +95,8 @@ runs in WhatsApp-only mode — nothing breaks.
    Create project.
 2. Left menu → **Build → Authentication → Get started** →
    enable **Google** (Save) and **Email/Password** (Save).
+   Then Authentication → **Settings → Authorized domains → Add domain** →
+   add `sohail8675.github.io` (hostname only, no https or path).
 3. Left menu → **Build → Firestore Database → Create database** →
    location **asia-south1 (Mumbai)** → **Start in production mode**.
 4. ⚙️ Project settings (gear icon) → **General** → under "Your apps" click
@@ -103,7 +105,7 @@ runs in WhatsApp-only mode — nothing breaks.
    `storageBucket`, `messagingSenderId`, `appId`).
 5. **Firestore Database → Rules tab** → delete everything → paste the full
    contents of [`firestore.rules`](firestore.rules) from this repo →
-   replace `ADMIN_EMAIL_HERE` with **your login email** → **Publish**.
+   replace `ADMIN_EMAIL_HERE` with **your lowercase Google login email** → **Publish**.
    (These rules are the locks: visitors only see their own bookings; only
    your admin email sees all bookings and can change statuses.)
 6. On GitHub: repo **Settings → Secrets and variables → Actions → Variables**
@@ -111,12 +113,19 @@ runs in WhatsApp-only mode — nothing breaks.
    `NEXT_PUBLIC_FIREBASE_API_KEY`, `NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN`,
    `NEXT_PUBLIC_FIREBASE_PROJECT_ID`, `NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET`,
    `NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID`, `NEXT_PUBLIC_FIREBASE_APP_ID`,
-   and `NEXT_PUBLIC_ADMIN_EMAILS` (your admin email).
+   and `NEXT_PUBLIC_ADMIN_EMAILS` (the same single lowercase admin email
+   used in the rules). The Firebase config is public project identification,
+   not a password; published security rules protect your customer data.
 7. GitHub **Actions** tab → **Deploy to GitHub Pages → Run workflow**
    (or push any small change). Wait ~2 minutes.
 8. Test: open your site → **Login** with Google → make a test booking →
-   login with your admin email → open **`/admin`** — the booking appears
+   login with **Google using your admin email** → open **`/admin`** — the booking appears
    there live. Change its status → the customer sees it in **My Bookings**.
+
+**Admin security:** use Google login for the owner account. The rules require
+a verified owner email; typing the owner email into an email/password signup
+does not grant admin access. Customer profile roles cannot grant access.
+Availability is confirmed by your team, not automatically reserved.
 
 How it works: visitors need a free account to book online (they can still
 WhatsApp without an account). Bookings are stored in the Firestore

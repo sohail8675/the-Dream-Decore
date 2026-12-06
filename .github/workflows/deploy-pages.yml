@@ -1,7 +1,7 @@
 # Deploy the static website to GitHub Pages.
 #
 # How it works for you:
-#   1. Upload / push code to GitHub (any branch).
+#   1. Upload / push code to GitHub (main branch).
 #   2. GitHub builds the plain HTML/CSS/JS site on its own computers.
 #   3. Your live link appears — usually within 2 minutes.
 #
@@ -14,7 +14,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: ["**"]
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:

@@ -5,7 +5,7 @@
  *
  * Bookings arrive in real time (Firestore listener): a new booking pops onto
  * this screen instantly while the page is open, no refresh needed.
- * Only the admin account (see NEXT_PUBLIC_ADMIN_EMAILS / users.role) can
+ * Only the admin account (see verified owner email in NEXT_PUBLIC_ADMIN_EMAILS) can
  * read or change bookings — enforced by firestore.rules as well as here.
  */
 
@@ -69,7 +69,12 @@ function fmtCreated(t: Timestamp | null) {
   }
 }
 
-const csvCell = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
+const csvCell = (v: unknown) => {
+  const text = String(v ?? "");
+  // Customer text must not become a formula when opened in a spreadsheet.
+  const safe = /^[\s]*[=+@-]/.test(text) ? `'${text}` : text;
+  return `"${safe.replace(/"/g, '""')}"`;
+};
 
 function BookingRow({ b, onChanged }: { b: BookingDoc; onChanged: (msg: string) => void }) {
   const [status, setStatus] = useState(b.status);
@@ -141,7 +146,7 @@ function BookingRow({ b, onChanged }: { b: BookingDoc; onChanged: (msg: string) 
             <a href={telHref.replace(site.phoneE164, `+91${b.phone}`)} className="btn btn-ghost btn-sm">
               <Phone className="h-4 w-4" /> Call {b.phone}
             </a>
-            <a href={waHref(`Hi ${b.name}! This is The Dream Decors about your booking ${b.bookingCode}.`)} target="_blank" rel="noopener noreferrer" className="btn btn-wa btn-sm">
+            <a href={`https://wa.me/91${b.phone.replace(/\D/g, "").slice(-10)}?text=${encodeURIComponent(`Hi ${b.name}! This is The Dream Decors about your booking ${b.bookingCode}.`)}`} target="_blank" rel="noopener noreferrer" className="btn btn-wa btn-sm">
               <WhatsAppIcon className="h-4 w-4" /> WhatsApp
             </a>
           </div>

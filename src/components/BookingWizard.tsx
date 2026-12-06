@@ -45,7 +45,7 @@ type Form = {
   agree: boolean;
 };
 
-type Avail = { status: "available" | "limited" | "full"; left: number } | { error: string } | null;
+type Avail = { status: "unconfirmed"; left: number } | { error: string } | null;
 
 const STEPS = ["Event", "Décor", "Your details", "Review"];
 const prettyDate = (d: string) => (d ? new Date(`${d}T00:00:00`).toLocaleDateString("en-IN", { weekday: "short", day: "numeric", month: "long", year: "numeric" }) : "—");
@@ -105,12 +105,12 @@ export function BookingWizard({ initial }: { initial: WizardInitial }) {
     if (!f.eventDate) return;
     const t = window.setTimeout(() => {
       startCheck(async () => {
-        const r = await checkAvailability(f.eventDate, user?.uid);
+        const r = await checkAvailability(f.eventDate);
         setAvail(r.ok ? { status: r.status, left: r.left } : { error: r.error });
       });
     }, 300);
     return () => window.clearTimeout(t);
-  }, [f.eventDate, user?.uid]);
+  }, [f.eventDate]);
 
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setF((p) => ({ ...p, [k]: v }));
   const toggle = (k: "services" | "addons", v: string) =>
@@ -321,8 +321,8 @@ export function BookingWizard({ initial }: { initial: WizardInitial }) {
                         <Loader2 className="h-3.5 w-3.5 animate-spin" /> Checking availability…
                       </span>
                     ) : avail && "status" in avail ? (
-                      <span className={avail.status === "full" ? "text-red-600" : avail.status === "limited" ? "text-amber-600" : "text-green-700"}>
-                        {avail.status === "full" ? "● Fully booked — we'll try to accommodate, or suggest a nearby date." : avail.status === "limited" ? "● Only 1 slot left — book fast!" : `● Available · ${avail.left} slots open`}
+                      <span className="text-amber-700">
+                        Date requested — our team will confirm availability.
                       </span>
                     ) : avail && "error" in avail ? (
                       <span className="text-red-600">{avail.error}</span>
