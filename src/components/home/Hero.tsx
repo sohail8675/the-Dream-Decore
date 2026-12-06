@@ -28,19 +28,21 @@ export function Hero({ rating, reviewCount }: { rating: number; reviewCount: num
       <Balloon color="#7BC043" className="left-[2%] top-[55%] hidden w-8 xl:block" delayS={2} />
 
       <div className="container-x relative grid grid-cols-12 items-end gap-x-3 pt-6 sm:pt-8 lg:gap-x-10 lg:pt-10">
-        {/* Characters from the card */}
-        <div className="relative col-span-7 self-end lg:col-span-6 lg:row-span-2">
-          <HiBadge className="absolute left-1 top-1 z-20 sm:left-10 sm:top-4 lg:left-16 lg:top-6" size="text-5xl sm:text-7xl lg:text-8xl" />
-          <div className="absolute inset-x-[8%] bottom-0 top-[22%] rounded-t-full bg-white/30 blur-2xl" aria-hidden />
-          <Img
-            src="/images/founders.webp"
-            alt="The faces of The Dream Decors — a lady in a black abaya with a beige scarf and a gentleman in a blue checked shirt with arms crossed"
-            loading="eager"
-            fetchPriority="high"
-            width={1024}
-            height={1515}
-            className="relative z-10 mx-auto h-auto w-full max-w-[300px] drop-shadow-[0_25px_25px_rgba(94,22,27,0.28)] sm:max-w-[420px] lg:max-w-[480px] xl:max-w-[520px]"
-          />
+        {/* Uploaded team portrait, framed independently of the other site images. */}
+        <div className="relative col-span-7 self-center py-4 lg:col-span-6 lg:row-span-2 lg:py-10">
+          <HiBadge className="absolute -left-1 top-0 z-20 sm:left-2 lg:left-0" size="text-4xl sm:text-6xl lg:text-7xl" />
+          <div className="absolute inset-x-[6%] bottom-[4%] top-[14%] rounded-full bg-maroon-700/15 blur-2xl" aria-hidden />
+          <div className="relative z-10 mx-auto w-full max-w-[300px] overflow-hidden rounded-[1.5rem] border-4 border-white bg-white shadow-[0_20px_50px_-20px_rgba(94,22,27,0.4)] sm:max-w-[420px] sm:rounded-[2.5rem] sm:border-[6px] lg:max-w-[480px] xl:max-w-[520px]">
+            <Img
+              src="/images/home-team.webp"
+              alt="The Dream Decors team — illustrated portrait of a woman in a black abaya and beige scarf beside a man in a blue checked shirt"
+              loading="eager"
+              fetchPriority="high"
+              width={1000}
+              height={1110}
+              className="block h-auto w-full"
+            />
+          </div>
         </div>
 
         {/* Brand block */}
