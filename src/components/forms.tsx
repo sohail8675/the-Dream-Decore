@@ -1,9 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import { useState, useTransition, type FormEvent, type ReactNode } from "react";
+import { Suspense, useState, useTransition, type FormEvent, type ReactNode } from "react";
+import { useSearchParams } from "next/navigation";
 import { CalendarDays, CheckCircle2, Loader2, MapPin, PhoneCall, Search, Send, Star, Users } from "lucide-react";
-import { submitInquiry, submitReview, subscribe, trackBooking, type TrackedBooking } from "@/app/actions";
+import { submitInquiry, submitReview, subscribe, trackBooking, type TrackedBooking } from "@/lib/static-actions";
 import { WhatsAppIcon } from "./icons";
 import { addons, bookingStatuses, coreServices, eventTypeLabel, eventTypes, statusMeta } from "@/lib/catalog";
 import { inr } from "@/lib/pricing";
@@ -32,7 +33,7 @@ export function ContactForm() {
   const [pending, start] = useTransition();
   const [fields, setFields] = useState<Fields>({});
   const [error, setError] = useState("");
-  const [done, setDone] = useState<string | null>(null);
+  const [done, setDone] = useState<{ name: string; phone: string; subject: string; message: string } | null>(null);
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -40,7 +41,7 @@ export function ContactForm() {
     start(async () => {
       const res = await submitInquiry({ kind: "contact", name: data.name, phone: data.phone, email: data.email, subject: data.subject, message: data.message });
       if (res.ok) {
-        setDone(data.name);
+        setDone({ name: data.name ?? "", phone: data.phone ?? "", subject: data.subject ?? "", message: data.message ?? "" });
         setFields({});
         setError("");
       } else {
@@ -53,8 +54,8 @@ export function ContactForm() {
   if (done)
     return (
       <Success title="Message received!">
-        <p>Thank you {done.split(" ")[0]}! Our team will call you back shortly.</p>
-        <a href={waHref(`Hi! I just sent an enquiry on your website. My name is ${done}.`)} target="_blank" rel="noopener noreferrer" className="btn btn-wa mt-4">
+        <p>Thank you {done.name.split(" ")[0]}! Tap below to send your enquiry straight to our WhatsApp — or just wait, we&apos;ll call you back shortly.</p>
+        <a href={waHref(["Hi The Dream Decors! I just sent an enquiry on your website.", `Name: ${done.name}`, `Phone: ${done.phone}`, `Interested in: ${done.subject}`, `Message: ${done.message}`].join("\n"))} target="_blank" rel="noopener noreferrer" className="btn btn-wa mt-4">
           <WhatsAppIcon className="h-5 w-5" /> Follow up on WhatsApp
         </a>
       </Success>
@@ -109,14 +110,14 @@ export function ContactForm() {
 export function CallbackForm({ compact = false }: { compact?: boolean }) {
   const [pending, start] = useTransition();
   const [fields, setFields] = useState<Fields>({});
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState<{ name: string; phone: string; preferredTime: string; message: string } | null>(null);
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const data = fd(e);
     start(async () => {
       const res = await submitInquiry({ kind: "callback", name: data.name, phone: data.phone, preferredTime: data.preferredTime, message: data.message });
-      if (res.ok) setDone(true);
+      if (res.ok) setDone({ name: data.name ?? "", phone: data.phone ?? "", preferredTime: data.preferredTime ?? "Anytime", message: data.message ?? "" });
       else setFields(res.fields ?? {});
     });
   };
@@ -124,7 +125,10 @@ export function CallbackForm({ compact = false }: { compact?: boolean }) {
   if (done)
     return (
       <Success title="We'll call you!">
-        <p>Expect a call from {site.phoneDisplay} at your preferred time.</p>
+        <p>Expect a call from {site.phoneDisplay} at your preferred time. Want a faster reply? Send this on WhatsApp:</p>
+        <a href={waHref(["Hi! Please call me back about my event.", `Name: ${done.name}`, `Phone: ${done.phone}`, `Preferred time: ${done.preferredTime}`, done.message ? `Event: ${done.message}` : ""].filter(Boolean).join("\n"))} target="_blank" rel="noopener noreferrer" className="btn btn-wa mt-4">
+          <WhatsAppIcon className="h-5 w-5" /> Send on WhatsApp
+        </a>
       </Success>
     );
 
@@ -159,7 +163,7 @@ export function ReviewForm() {
   const [fields, setFields] = useState<Fields>({});
   const [rating, setRating] = useState(5);
   const [hover, setHover] = useState(0);
-  const [done, setDone] = useState(false);
+  const [done, setDone] = useState<{ name: string; location: string; eventType: string; message: string } | null>(null);
   const [error, setError] = useState("");
 
   const onSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -167,7 +171,7 @@ export function ReviewForm() {
     const data = fd(e);
     start(async () => {
       const res = await submitReview({ name: data.name, location: data.location, eventType: data.eventType, rating, message: data.message });
-      if (res.ok) setDone(true);
+      if (res.ok) setDone({ name: data.name ?? "", location: data.location ?? "", eventType: data.eventType ?? "", message: data.message ?? "" });
       else {
         setFields(res.fields ?? {});
         setError(res.error);
@@ -178,7 +182,10 @@ export function ReviewForm() {
   if (done)
     return (
       <Success title="Thank you for the love!">
-        <p>Your review has been sent to our team and will appear once approved.</p>
+        <p>Tap below to send your review to our WhatsApp — we&apos;ll publish it on the website after a quick check.</p>
+        <a href={waHref(["Hi! I'd like to share a review on your website.", `Name: ${done.name}`, done.location ? `City: ${done.location}` : "", done.eventType ? `Event: ${done.eventType}` : "", `Rating: ${rating} / 5`, `Review: ${done.message}`].filter(Boolean).join("\n"))} target="_blank" rel="noopener noreferrer" className="btn btn-wa mt-4">
+          <WhatsAppIcon className="h-5 w-5" /> Send review on WhatsApp
+        </a>
       </Success>
     );
 
@@ -239,6 +246,7 @@ export function NewsletterForm() {
     const data = fd(e);
     start(async () => {
       const res = await subscribe(data.contact ?? "");
+      if (res.ok) window.open(waHref(`Hi! Please subscribe me for decoration ideas on WhatsApp. My contact: ${data.contact ?? ""}`), "_blank", "noopener,noreferrer");
       setMsg(res.ok ? { ok: true, text: res.message } : { ok: false, text: res.error });
       if (res.ok) form.reset();
     });
@@ -360,5 +368,19 @@ export function TrackForm({ initialCode = "" }: { initialCode?: string }) {
         </div>
       )}
     </div>
+  );
+}
+
+/** Reads ?code= from the URL on the client (static-export friendly). */
+export function TrackFromUrl() {
+  const sp = useSearchParams();
+  return <TrackForm initialCode={sp.get("code") ?? ""} />;
+}
+
+export function TrackFromUrlSuspense() {
+  return (
+    <Suspense fallback={null}>
+      <TrackFromUrl />
+    </Suspense>
   );
 }

@@ -38,9 +38,10 @@ A complete full-stack website for **The Dream Decors**, an event management & de
 - 📱 Fully responsive, floating WhatsApp / Call buttons, mobile action bar and scroll animations
 - 🔍 SEO-ready — page metadata, Open Graph image, LocalBusiness JSON-LD, sitemap and robots.txt
 
-### Team dashboard (`/admin`)
+### Team dashboard (`/admin`) — server-hosted version only
 
 - 🔐 Password protected (HMAC-signed, HTTP-only cookie)
+- ⚠️ Not part of the GitHub Pages build (Pages has no server/database); bookings arrive via WhatsApp there instead. The code lives in git history if you later host on a server (e.g. Vercel + a free Postgres).
 - 📊 Overview — upcoming events, pipeline value, bookings by status and event type
 - 🗓️ Bookings — update status, leave a note for the customer, call / WhatsApp in one tap, export to CSV
 - 📥 Inquiries & callback requests · ⭐ review moderation · 🖼️ portfolio manager · 📧 subscribers
@@ -57,7 +58,60 @@ A complete full-stack website for **The Dream Decors**, an event management & de
 
 ## 🚀 Getting started
 
-### Prerequisites
+### 🌐 Put it online with GitHub Pages (easiest — recommended)
+
+This is the same simple flow as a plain HTML project: **upload to GitHub → open a live link.** You do not need to install anything on your computer. GitHub's own computers build the website into plain HTML/CSS/JS files (static export, see `next.config.ts`) and publish them.
+
+1. Push this code to GitHub (branch `main`).
+2. In your repository, open **Settings → Pages**.
+3. Under **"Build and deployment" → Source**, choose **GitHub Actions**. (One time only.)
+4. Wait about 2 minutes. Open the **Actions** tab — when the green ✅ appears, your live link is:
+
+   ```
+   https://<your-username>.github.io/<repository-name>/
+   ```
+
+Every time you push an update, the site rebuilds and republishes automatically (workflow: `.github/workflows/deploy-pages.yml`).
+
+**Good to know for the GitHub Pages version**
+
+- There is no server and no database on GitHub Pages, so there is **no admin dashboard** and forms **cannot save to a database**.
+- Instead, bookings/enquiries/reviews hand off to **WhatsApp** (`83330 09560`) with all details filled in — the owner receives everything instantly on WhatsApp. A booking made on a visitor's own device can also be tracked on the Track page.
+- Everything else (pages, gallery, packages, budget estimator, booking wizard with estimate) works exactly the same.
+
+
+### 👀 Just want to SEE it on your own computer? (optional — no database needed)
+
+The website opens fine **without any database setup** — it shows built-in sample
+events and reviews. You only need the database later if you want the booking /
+contact forms to actually save details (see steps 2–3 below).
+
+1. Install **Node.js 22** from <https://nodejs.org> (free, "LTS" version).
+2. Open a terminal in this project folder and run:
+
+   ```bash
+   npm install
+   npm run dev
+   ```
+
+3. Open **http://localhost:3000** in your browser. 🎉 That's the website!
+   To stop it, press `Ctrl+C` in the terminal.
+
+> **Admin dashboard:** go to http://localhost:3000/admin — in local development
+> the password is `dreamdecors`. It needs a database (steps 2–3 below) to show
+> bookings; without one it politely says "Database unavailable".
+>
+> **If a form says "Online saving isn't switched on yet"** — that just means no
+> database is configured yet. Visitors are asked to call/WhatsApp
+> **83330 09560**, so nothing is lost. Follow steps 2–3 below to enable saving.
+>
+> **Windows error: "running scripts is disabled on this system"** — Windows
+> PowerShell blocks `npm`. Either (a) type `npm.cmd install` and
+> `npm.cmd run dev` instead of `npm …`, or (b) fix it permanently by running
+> `Set-ExecutionPolicy -Scope CurrentUser -ExecutionPolicy RemoteSigned`,
+> pressing `Y` + Enter, then using `npm` normally.
+
+### Prerequisites (only needed to save form data)
 
 - **Node.js 20 or newer** (22 recommended — see `.nvmrc`)
 - **PostgreSQL 14+** — a local install, Docker, or a hosted database such as Neon, Supabase or Railway
@@ -84,7 +138,7 @@ cp .env.example .env
 
 | Variable               | Required          | Description                                                                         |
 | ---------------------- | ----------------- | ----------------------------------------------------------------------------------- |
-| `DATABASE_URL`         | ✅                | PostgreSQL connection string                                                        |
+| `DATABASE_URL`         | Only to save data | PostgreSQL connection string. **Not needed just to view the site** — without it, built-in sample content is shown |
 | `ADMIN_PASSWORD`       | ✅ in production  | Password for `/admin` (falls back to `dreamdecors` in development only)             |
 | `ADMIN_SECRET`         | Recommended       | Long random string used to sign the admin login cookie                              |
 | `NEXT_PUBLIC_SITE_URL` | Recommended       | Your live URL (e.g. `https://your-domain.com`) — used for SEO and share previews    |
@@ -155,9 +209,7 @@ npm start
 ├── src/
 │   ├── app/
 │   │   ├── (site)/            # public website pages (shared header & footer)
-│   │   ├── admin/             # team dashboard: login, server actions, UI
-│   │   ├── api/health/        # health-check endpoint
-│   │   ├── actions.ts         # server actions: bookings, availability, inquiries, reviews, newsletter
+│   │   ├── actions are client-side now (src/lib/static-actions.ts) — bookings go to WhatsApp + browser storage
 │   │   ├── globals.css        # Tailwind theme – card colours, fonts, animations
 │   │   ├── layout.tsx         # root layout, SEO metadata, JSON-LD
 │   │   └── not-found.tsx, sitemap.ts, robots.ts, icon.svg

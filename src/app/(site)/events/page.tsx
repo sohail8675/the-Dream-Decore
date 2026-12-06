@@ -6,8 +6,6 @@ import { portfolioCategories } from "@/lib/catalog";
 import { getPortfolioEvents } from "@/lib/queries";
 import { delay } from "@/lib/ui";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Events We've Organised",
   description: "Weddings, birthdays, party plots, grand entries, indoor & outdoor events organised and decorated by The Dream Decors across Kadapa district.",

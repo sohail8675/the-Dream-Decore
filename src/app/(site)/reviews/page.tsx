@@ -6,8 +6,6 @@ import { Img } from "@/components/Img";
 import { getApprovedReviews, getReviewStats } from "@/lib/queries";
 import { delay } from "@/lib/ui";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Reviews",
   description: "Read reviews from families and businesses who celebrated with The Dream Decors in Kadapa — and share your own experience.",

@@ -1,20 +1,14 @@
 import type { Metadata } from "next";
 import { CtaBanner, PageHero } from "@/components/decor";
-import { GalleryGrid } from "@/components/GalleryGrid";
+import { GalleryFromUrl } from "@/components/GalleryFromUrl";
 import { InstagramSection } from "@/components/home/sections";
-import { galleryCategories } from "@/lib/catalog";
-import { galleryItems } from "@/lib/content";
 
 export const metadata: Metadata = {
   title: "Gallery",
   description: "Photos of wedding, birthday, party plot, entry, indoor, outdoor decorations and grand entries by The Dream Decors, Kadapa.",
 };
 
-export default async function GalleryPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const sp = await searchParams;
-  const requested = typeof sp.cat === "string" ? sp.cat : "all";
-  const cat = galleryCategories.some((c) => c.value === requested) ? requested : "all";
-
+export default function GalleryPage() {
   return (
     <>
       <PageHero
@@ -25,7 +19,7 @@ export default async function GalleryPage({ searchParams }: { searchParams: Prom
       />
       <section className="py-14 sm:py-16">
         <div className="container-x">
-          <GalleryGrid key={cat} items={galleryItems} categories={galleryCategories} initial={cat} />
+          <GalleryFromUrl />
         </div>
       </section>
       <InstagramSection />
