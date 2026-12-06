@@ -1,4 +1,6 @@
 "use client";
+import { CmsText } from "@/lib/cms/context";
+import { useSiteContent } from "@/lib/cms/context";
 
 import { Suspense } from "react";
 import { useSearchParams } from "next/navigation";
@@ -12,6 +14,14 @@ import { packageGroups } from "@/lib/content";
  * searchParams parsing so the page can be pre-built as static HTML.
  */
 function BookFromUrlInner() {
+  const { data: websiteContent } = useSiteContent();
+  const addons = websiteContent.catalog.addons;
+  const coreServices = websiteContent.catalog.coreServices;
+  const eventTypes = websiteContent.catalog.eventTypes;
+  const levels = websiteContent.catalog.levels;
+  const venueTypes = websiteContent.catalog.venueTypes;
+  const packageGroups = websiteContent.content.packageGroups;
+
   const sp = useSearchParams();
   const get = (k: string) => sp.get(k) ?? undefined;
   const list = (k: string) =>
@@ -51,7 +61,7 @@ function BookFromUrlInner() {
     <>
       {pkg && (
         <p className="mx-auto mb-6 w-fit rounded-full bg-maroon-700 px-4 py-2 text-sm font-semibold text-white">
-          Selected package: <span className="ml-1 text-sun-300">{pkg.name}</span>
+          <CmsText id="ttnle96">{"Selected package: "}</CmsText><span className="ml-1 text-sun-300"><CmsText>{pkg.name}</CmsText></span>
         </p>
       )}
       <BookingWizard initial={initial} />
@@ -63,7 +73,7 @@ export function BookFromUrl() {
   return (
     <Suspense
       fallback={
-        <div className="card mx-auto max-w-2xl p-10 text-center text-ink/60">Loading the booking form…</div>
+        <div className="card mx-auto max-w-2xl p-10 text-center text-ink/60"><CmsText id="ttz7xfn">{"Loading the booking form…"}</CmsText></div>
       }
     >
       <BookFromUrlInner />

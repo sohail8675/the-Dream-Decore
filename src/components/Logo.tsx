@@ -1,3 +1,7 @@
+"use client";
+import { CmsText } from "@/lib/cms/context";
+import { useSiteContent } from "@/lib/cms/context";
+import { Img } from "./Img";
 /** Balloon-cluster + cloud + house logo, recreated in SVG from the visiting card. */
 export function LogoMark({ className = "" }: { className?: string }) {
   const balloons = [
@@ -8,6 +12,8 @@ export function LogoMark({ className = "" }: { className?: string }) {
     { cx: 81, cy: 41, rx: 8, ry: 9.5, fill: "#FF9F1C" },
     { cx: 60, cy: 35, rx: 9, ry: 10.5, fill: "#F06292" },
   ];
+  const { data } = useSiteContent();
+  if (data.site.logoImage) return <Img src={data.site.logoImage} alt={data.site.name} className={className} />;
   return (
     <svg viewBox="0 0 120 100" className={className} aria-hidden role="img">
       <path d="M8 74 A 54 54 0 0 1 112 74" fill="none" stroke="#fff" strokeWidth="2" strokeDasharray="0.1 5.5" strokeLinecap="round" />
@@ -42,14 +48,14 @@ export function LogoMark({ className = "" }: { className?: string }) {
 }
 
 export function Logo({ light = false, className = "" }: { light?: boolean; className?: string }) {
+  const { data } = useSiteContent();
   return (
     <span className={`flex items-center gap-2 ${className}`}>
       <LogoMark className="h-12 w-auto shrink-0 drop-shadow-[0_2px_2px_rgba(0,0,0,0.12)] sm:h-14" />
       <span className="leading-none">
-        <span className={`block font-brand text-[1.55rem] sm:text-[1.7rem] ${light ? "text-white" : "text-ink"}`}>The Dream Decors</span>
+        <span className={`block font-brand text-[1.55rem] sm:text-[1.7rem] ${light ? "text-white" : "text-ink"}`}><CmsText>{data.site.name}</CmsText></span>
         <span className={`mt-1 block font-display text-[10px] font-semibold uppercase tracking-[0.3em] ${light ? "text-sun-300" : "text-maroon-700"}`}>
-          Event Management
-        </span>
+          <CmsText id="t16j517i">{"Event Management"}</CmsText></span>
       </span>
     </span>
   );

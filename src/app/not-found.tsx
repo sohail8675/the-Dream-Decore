@@ -32,7 +32,7 @@ export default function NotFound() {
         </div>
         <div className="relative mx-auto w-72 sm:w-96">
           <HiBadge className="absolute -left-6 top-4 z-10" size="text-6xl" />
-          <Img src="/images/founders-sm.webp" alt="The Dream Decors team" className="relative w-full" loading="eager" />
+          <Img src="/images/home-team-cutout.webp" alt="The Dream Decors team" className="relative w-full" loading="eager" />
         </div>
       </div>
     </div>

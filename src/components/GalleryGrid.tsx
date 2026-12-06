@@ -1,5 +1,8 @@
 "use client";
+import { CmsText } from "@/lib/cms/context";
 
+import { resolveImage } from "@/lib/cms/images";
+import { useSiteContent } from "@/lib/cms/context";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, Expand, X } from "lucide-react";
 import { Img } from "./Img";
@@ -20,6 +23,8 @@ export function GalleryGrid({
   initial?: string;
   showFilters?: boolean;
 }) {
+  const { data } = useSiteContent();
+  const imageSource = (src: string) => resolveImage(src, data.images);
   const [cat, setCat] = useState(initial);
   const [open, setOpen] = useState<number | null>(null);
 
@@ -64,7 +69,7 @@ export function GalleryGrid({
                 cat === c.value ? "bg-maroon-700 text-white shadow-[0_3px_0_#430f13]" : "bg-white text-ink ring-1 ring-maroon-100 hover:bg-sun-50"
               }`}
             >
-              {c.label}
+              <CmsText>{c.label}</CmsText>
               <span className={`ml-1.5 text-xs ${cat === c.value ? "text-sun-300" : "text-ink/40"}`}>{c.value === "all" ? items.length : counts[c.value]}</span>
             </button>
           ))}
@@ -84,7 +89,7 @@ export function GalleryGrid({
             <span className="absolute inset-0 flex items-end justify-between gap-2 bg-gradient-to-t from-black/75 via-black/0 to-transparent p-3 text-left opacity-0 transition group-hover:opacity-100">
               <span>
                 <span className="block text-[10px] font-bold uppercase tracking-widest text-sun-300">{label(it.category)}</span>
-                <span className="block text-sm font-semibold text-white">{it.title}</span>
+                <span className="block text-sm font-semibold text-white"><CmsText>{it.title}</CmsText></span>
               </span>
               <Expand className="h-5 w-5 shrink-0 text-white" />
             </span>
@@ -97,9 +102,9 @@ export function GalleryGrid({
           <div className="flex items-center justify-between gap-4 p-4 text-white">
             <p className="text-sm">
               <span className="font-bold text-sun-300">
-                {open + 1} / {list.length}
+                {open + 1} / <CmsText>{list.length}</CmsText>
               </span>{" "}
-              · {current.title}
+              · <CmsText>{current.title}</CmsText>
             </p>
             <button type="button" onClick={close} className="grid h-11 w-11 place-items-center rounded-full bg-white/10 hover:bg-white/20" aria-label="Close">
               <X className="h-6 w-6" />
@@ -119,7 +124,7 @@ export function GalleryGrid({
             </button>
             <Img
               key={current.src}
-              src={hiRes(current.src)}
+              src={hiRes(imageSource(current.src))}
               alt={current.title}
               loading="eager"
               onClick={(e) => e.stopPropagation()}
